@@ -7,12 +7,6 @@
 
 ## 1. 자료 안내
 
-| 제출 항목 | 경로 |
-|---|---|
-| 최종 소스코드 및 README | [`src/`](src/), [`notebooks/`](notebooks/), [`requirements.txt`](requirements.txt), 본 문서 |
-| 데이터 샘플·스키마·이용 조건 | [`data/`](data/), 본 문서 4절, [`데이터 이용 조건`](docs/데이터_이용_조건.docx) |
-| 설계도·실행 화면·테스트 로그 | [`최종결과보고서`](docs/캡스톤디자인_최종결과보고서_수정.docx) (4·7·10·18쪽 설계도/그래프), [`evaluation/`](evaluation/) (실제 CLI 화면 캡처 미제공) |
-| 외부 코드 및 AI 활용 내역 | [`외부 코드 및 AI 활용 내역`](docs/외부_코드_및_AI_활용_내역.docx) |
 
 ```text
 GeunroMaiT/
