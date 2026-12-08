@@ -1,0 +1,30 @@
+# 원본 Colab에 저장된 텍스트 출력 발췌 (재실행 아님)
+원본: preprocess_labor_contract_v1_2_colab.ipynb
+stream 및 text/plain 출력 보존. 이미지/HTML/위젯 제외.
+
+--- cell 1 / stdout ---
+Mounted at /content/drive
+입력: /content/drive/MyDrive/캡디2/labor_contract_dataset_v0.8.1.zip
+출력: /content/drive/MyDrive/캡디2/labor_contract_preprocessed_v1.2
+
+--- cell 3 / stdout ---
+요구 버전과 일치하지 않아 필요한 패키지를 현재 환경에 직접 설치합니다.
+
+--- cell 3 / execute_result ---
+CompletedProcess(args=['/usr/bin/python3', '-c', 'import pandas,numpy; print("버전 확인:", pandas.__version__, numpy.__version__)'], returncode=0)
+
+--- cell 5 / stdout ---
+Writing /content/preprocess_labor_contract_v1_2.py
+
+--- cell 7 / stdout ---
+전처리 및 내장 회귀검사 완료
+
+--- cell 9 / stdout ---
+✅ 전처리 완료 및 Google Drive 저장 성공
+저장 위치: /content/drive/MyDrive/캡디2/labor_contract_preprocessed_v1.2
+  train.csv: 169건
+  validation.csv: 43건
+  boundary_test.csv: 80건
+  reference.sqlite / README.md: 저장 완료
+  동일 해시·표현변형 그룹 교차: 0건
+  원본 ZIP: 유지

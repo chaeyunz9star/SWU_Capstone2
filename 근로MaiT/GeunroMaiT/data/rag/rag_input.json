@@ -1,0 +1,5094 @@
+{
+  "schema_version": "1.0",
+  "stage1_version": "hybrid_v1.0",
+  "run_id": "Hybrid_v1.0",
+  "purpose": "Validation 개발용 1차 판정 및 검색 질의 43건. 정답 라벨 미포함.",
+  "corpus": {
+    "archive": "labor_contract_dataset_v0.8.1.zip",
+    "archive_sha256": "27655dc500dc8d09404a1b75653c9f82522b6d4fa643f69a3c9ec888bf0076f9",
+    "source_sha256": {
+      "02_item_taxonomy.csv": "18b1ed4242abf9c975f58f3e5782274644e7f0a6dcf2620f4bcec40c3098c86c",
+      "05_legal_refs.csv": "11a1b65d29c634cdb854f4553b708622a3b7d895db7b3057a8f8f68eebe09327",
+      "10_law_kb.csv": "a8f5f435d0160f3a89dce084330768d85c70dfbc37a8dcf69d96e3474e6f6ec3",
+      "11_legal_ref_kb_map.csv": "419d06e919e75dec8ef8a55711557333c98a3732f79de7ead3f1167e0405707a",
+      "07_rag_corpus.jsonl": "2164f1494cb871e3ca4507b21b9b9b331b435e269875968982f62cd07b699c59"
+    },
+    "text_source": "07_rag_corpus.jsonl",
+    "temporal_metadata": "10_law_kb.csv"
+  },
+  "retrieval_policy": {
+    "search_all_labels": true,
+    "law": "effective_date <= as_of, valid_until 공란 또는 as_of 이상; 법령/조문별 최신 유효 버전 선택",
+    "non_law": "행정해석 interpretation_date, 안내자료 published_date 확인; 미래 자료 제외, 날짜 미상 별도 표시",
+    "candidate_hints": "검색 가중치용 힌트이며 검색 범위를 제한하거나 정답 근거로 사용하지 않음",
+    "sources": "법령 원문 우선; 판례/행정해석/가이드 구분; dataset 템플릿/요약은 법령 원문으로 인용 금지",
+    "normal": "정상 및 규칙 미발동은 적법성 보증이 아님",
+    "stage1_label": "RAG 초기 버전에서는 1차 라벨을 변경하지 않음",
+    "join_key": "request_id",
+    "evaluation_scope": "Validation 43건만 개발용; 경계사례는 전체 시스템 확정 후 회귀 평가; 신규 독립 테스트 아님",
+    "input_metadata": "벤치마크 item_id/contract_type 제공값 사용; 실제 계약서에서 독립 추출 필요"
+  },
+  "records": [
+    {
+      "request_id": "d1fb3149992aee025508398f",
+      "split": "validation",
+      "text": "근로개시일 :",
+      "item_id": "C01",
+      "item_name": "계약기간",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정보공백",
+        "probabilities": {
+          "정상": 0.0624086451610849,
+          "정보공백": 0.8908383310302881,
+          "모호": 0.020428770716602037,
+          "검토필요": 0.026324253092024977
+        },
+        "rule_label": "정보공백",
+        "hybrid_label": "정보공백",
+        "flags": {
+          "flag_missing": true,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C01-M01",
+            "label": "정보공백",
+            "reason": "필수/확인 슬롯 누락 후보: start_date",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "hard",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [],
+        "missing_slots": [
+          "start_date"
+        ],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "계약기간 | 기간의정함없음 | 근로개시일 :",
+        "check_point": "근로개시일 / (기간제) 종료일",
+        "additional_queries": [
+          "필수/확인 슬롯 누락 후보: start_date"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L16",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제4조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L20",
+            "law_name": "근로기준법",
+            "article": "제23조①·제26조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L26",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제24조②2호",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_002300_20261008_c001",
+          "law_001872_002600_20261008_c001",
+          "law_010356_000400_20210518_c001",
+          "law_010356_001700_20210518_c001",
+          "law_010356_002400_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C01",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "5e530b3f58f494a37f4737b4",
+      "split": "validation",
+      "text": "근로개시일 : ____년 __월 __일부터",
+      "item_id": "C01",
+      "item_name": "계약기간",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정보공백",
+        "probabilities": {
+          "정상": 0.15581173754531594,
+          "정보공백": 0.7853734419456838,
+          "모호": 0.02445095961926265,
+          "검토필요": 0.03436386088973762
+        },
+        "rule_label": "정보공백",
+        "hybrid_label": "정보공백",
+        "flags": {
+          "flag_missing": true,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C01-M01",
+            "label": "정보공백",
+            "reason": "필수/확인 슬롯 누락 후보: start_date",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "hard",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [],
+        "missing_slots": [
+          "start_date"
+        ],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "계약기간 | 기간의정함없음 | 근로개시일 : ____년 __월 __일부터",
+        "check_point": "근로개시일 / (기간제) 종료일",
+        "additional_queries": [
+          "필수/확인 슬롯 누락 후보: start_date"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L16",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제4조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L20",
+            "law_name": "근로기준법",
+            "article": "제23조①·제26조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L26",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제24조②2호",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_002300_20261008_c001",
+          "law_001872_002600_20261008_c001",
+          "law_010356_000400_20210518_c001",
+          "law_010356_001700_20210518_c001",
+          "law_010356_002400_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C01",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "c05f473c1a906f04f691f5d8",
+      "split": "validation",
+      "text": "근로개시일 : 년 월 일부터",
+      "item_id": "C01",
+      "item_name": "계약기간",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정보공백",
+        "probabilities": {
+          "정상": 0.13582040179524482,
+          "정보공백": 0.8073105735122136,
+          "모호": 0.023707703457629056,
+          "검토필요": 0.03316132123491252
+        },
+        "rule_label": "정보공백",
+        "hybrid_label": "정보공백",
+        "flags": {
+          "flag_missing": true,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C01-M01",
+            "label": "정보공백",
+            "reason": "필수/확인 슬롯 누락 후보: start_date",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "soft",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [],
+        "missing_slots": [
+          "start_date"
+        ],
+        "threshold_observations": [],
+        "fact_check_items": [
+          "슬롯 추출 실패와 실제 누락 구분 필요"
+        ],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "계약기간 | 기간의정함없음 | 근로개시일 : 년 월 일부터",
+        "check_point": "근로개시일 / (기간제) 종료일",
+        "additional_queries": [
+          "필수/확인 슬롯 누락 후보: start_date"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L16",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제4조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L20",
+            "law_name": "근로기준법",
+            "article": "제23조①·제26조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L26",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제24조②2호",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_002300_20261008_c001",
+          "law_001872_002600_20261008_c001",
+          "law_010356_000400_20210518_c001",
+          "law_010356_001700_20210518_c001",
+          "law_010356_002400_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C01",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "a17ec0a98fc9d5bd3eaece26",
+      "split": "validation",
+      "text": "근무 장소 :",
+      "item_id": "C02",
+      "item_name": "근무 장소",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정보공백",
+        "probabilities": {
+          "정상": 0.09826681634262695,
+          "정보공백": 0.8449475421358692,
+          "모호": 0.02370524252890966,
+          "검토필요": 0.03308039899259408
+        },
+        "rule_label": "정보공백",
+        "hybrid_label": "정보공백",
+        "flags": {
+          "flag_missing": true,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C02-M01",
+            "label": "정보공백",
+            "reason": "필수/확인 슬롯 누락 후보: workplace",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "hard",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "workplace",
+            "slot_value": ":",
+            "start_char": 6,
+            "end_char": 7,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": true,
+            "value_status": "blank_placeholder",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [
+          "workplace"
+        ],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "근무 장소 | 기간의정함없음 | 근무 장소 :",
+        "check_point": "근무 장소 명시 여부",
+        "additional_queries": [
+          "필수/확인 슬롯 누락 후보: workplace"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L20",
+            "law_name": "근로기준법",
+            "article": "제23조①·제26조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L24",
+            "law_name": "근로기준법",
+            "article": "제19조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L27",
+            "law_name": "근로기준법 시행령",
+            "article": "제8조(→법 제93조)",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001900_20261008_c001",
+          "law_001872_002300_20261008_c001",
+          "law_001872_002600_20261008_c001",
+          "law_003058_000800_20251023_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C02",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "9aeefbfea4635cc7abb796a2",
+      "split": "validation",
+      "text": "근무 장소 : ______________",
+      "item_id": "C02",
+      "item_name": "근무 장소",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정보공백",
+        "probabilities": {
+          "정상": 0.17139049917158866,
+          "정보공백": 0.7679568668049911,
+          "모호": 0.023208471823551673,
+          "검토필요": 0.037444162199868604
+        },
+        "rule_label": "정보공백",
+        "hybrid_label": "정보공백",
+        "flags": {
+          "flag_missing": true,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C02-M01",
+            "label": "정보공백",
+            "reason": "필수/확인 슬롯 누락 후보: workplace",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "hard",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "workplace",
+            "slot_value": "______________",
+            "start_char": 8,
+            "end_char": 22,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": true,
+            "value_status": "blank_placeholder",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [
+          "workplace"
+        ],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "근무 장소 | 기간의정함없음 | 근무 장소 : ______________",
+        "check_point": "근무 장소 명시 여부",
+        "additional_queries": [
+          "필수/확인 슬롯 누락 후보: workplace"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L20",
+            "law_name": "근로기준법",
+            "article": "제23조①·제26조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L24",
+            "law_name": "근로기준법",
+            "article": "제19조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L27",
+            "law_name": "근로기준법 시행령",
+            "article": "제8조(→법 제93조)",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001900_20261008_c001",
+          "law_001872_002300_20261008_c001",
+          "law_001872_002600_20261008_c001",
+          "law_003058_000800_20251023_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C02",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "9a37fc0a17ddc1eb4439a7de",
+      "split": "validation",
+      "text": "근무 장소 : ( )",
+      "item_id": "C02",
+      "item_name": "근무 장소",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정보공백",
+        "probabilities": {
+          "정상": 0.07593814498136967,
+          "정보공백": 0.8772758794384846,
+          "모호": 0.021335491183933433,
+          "검토필요": 0.025450484396212423
+        },
+        "rule_label": "정보공백",
+        "hybrid_label": "정보공백",
+        "flags": {
+          "flag_missing": true,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C02-M01",
+            "label": "정보공백",
+            "reason": "필수/확인 슬롯 누락 후보: workplace",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "hard",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "workplace",
+            "slot_value": "( )",
+            "start_char": 8,
+            "end_char": 11,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": true,
+            "value_status": "blank_placeholder",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [
+          "workplace"
+        ],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "근무 장소 | 기간의정함없음 | 근무 장소 : ( )",
+        "check_point": "근무 장소 명시 여부",
+        "additional_queries": [
+          "필수/확인 슬롯 누락 후보: workplace"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L20",
+            "law_name": "근로기준법",
+            "article": "제23조①·제26조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L24",
+            "law_name": "근로기준법",
+            "article": "제19조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L27",
+            "law_name": "근로기준법 시행령",
+            "article": "제8조(→법 제93조)",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001900_20261008_c001",
+          "law_001872_002300_20261008_c001",
+          "law_001872_002600_20261008_c001",
+          "law_003058_000800_20251023_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C02",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "78d82669fd5b7c7f1b58ff27",
+      "split": "validation",
+      "text": "업무의 내용 :",
+      "item_id": "C03",
+      "item_name": "업무 내용",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정보공백",
+        "probabilities": {
+          "정상": 0.11999386705380341,
+          "정보공백": 0.8089565888900303,
+          "모호": 0.03416985007960144,
+          "검토필요": 0.03687969397656504
+        },
+        "rule_label": "정보공백",
+        "hybrid_label": "정보공백",
+        "flags": {
+          "flag_missing": true,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C03-M01",
+            "label": "정보공백",
+            "reason": "필수/확인 슬롯 누락 후보: job_duty",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "hard",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "job_duty",
+            "slot_value": ":",
+            "start_char": 7,
+            "end_char": 8,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": true,
+            "value_status": "blank_placeholder",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [
+          "job_duty"
+        ],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "업무 내용 | 기간의정함없음 | 업무의 내용 :",
+        "check_point": "담당 업무(직종) 명시 여부",
+        "additional_queries": [
+          "필수/확인 슬롯 누락 후보: job_duty"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L24",
+            "law_name": "근로기준법",
+            "article": "제19조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L27",
+            "law_name": "근로기준법 시행령",
+            "article": "제8조(→법 제93조)",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001900_20261008_c001",
+          "law_003058_000800_20251023_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C03",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "ea41c64457d471c98b9f1b3f",
+      "split": "validation",
+      "text": "업무의 내용 : ______________",
+      "item_id": "C03",
+      "item_name": "업무 내용",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정보공백",
+        "probabilities": {
+          "정상": 0.16586782692934354,
+          "정보공백": 0.7684665970690102,
+          "모호": 0.02995433421530011,
+          "검토필요": 0.03571124178634622
+        },
+        "rule_label": "정보공백",
+        "hybrid_label": "정보공백",
+        "flags": {
+          "flag_missing": true,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C03-M01",
+            "label": "정보공백",
+            "reason": "필수/확인 슬롯 누락 후보: job_duty",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "hard",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "job_duty",
+            "slot_value": "______________",
+            "start_char": 9,
+            "end_char": 23,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": true,
+            "value_status": "blank_placeholder",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [
+          "job_duty"
+        ],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "업무 내용 | 기간의정함없음 | 업무의 내용 : ______________",
+        "check_point": "담당 업무(직종) 명시 여부",
+        "additional_queries": [
+          "필수/확인 슬롯 누락 후보: job_duty"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L24",
+            "law_name": "근로기준법",
+            "article": "제19조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L27",
+            "law_name": "근로기준법 시행령",
+            "article": "제8조(→법 제93조)",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001900_20261008_c001",
+          "law_003058_000800_20251023_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C03",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "bb92ecde476e16b983d1fb27",
+      "split": "validation",
+      "text": "업무의 내용 : ( )",
+      "item_id": "C03",
+      "item_name": "업무 내용",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정보공백",
+        "probabilities": {
+          "정상": 0.07554626274879166,
+          "정보공백": 0.8722927186000512,
+          "모호": 0.026808217392819432,
+          "검토필요": 0.025352801258337762
+        },
+        "rule_label": "정보공백",
+        "hybrid_label": "정보공백",
+        "flags": {
+          "flag_missing": true,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C03-M01",
+            "label": "정보공백",
+            "reason": "필수/확인 슬롯 누락 후보: job_duty",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "hard",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "job_duty",
+            "slot_value": "( )",
+            "start_char": 9,
+            "end_char": 12,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": true,
+            "value_status": "blank_placeholder",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [
+          "job_duty"
+        ],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "업무 내용 | 기간의정함없음 | 업무의 내용 : ( )",
+        "check_point": "담당 업무(직종) 명시 여부",
+        "additional_queries": [
+          "필수/확인 슬롯 누락 후보: job_duty"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L24",
+            "law_name": "근로기준법",
+            "article": "제19조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L27",
+            "law_name": "근로기준법 시행령",
+            "article": "제8조(→법 제93조)",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001900_20261008_c001",
+          "law_003058_000800_20251023_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C03",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "16759d447c03edfc879f6729",
+      "split": "validation",
+      "text": "휴게 : 12시 00분 ~ 13시 00분",
+      "item_id": "C05",
+      "item_name": "휴게시간",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정상",
+        "probabilities": {
+          "정상": 0.6954796997558412,
+          "정보공백": 0.1739563808062264,
+          "모호": 0.030533323448963454,
+          "검토필요": 0.10003059598896884
+        },
+        "rule_label": "정상",
+        "hybrid_label": "정상",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": true,
+        "findings": [],
+        "slots": [
+          {
+            "slot_key": "break_start_time",
+            "slot_value": "12시 00분",
+            "start_char": 5,
+            "end_char": 12,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "break_end_time",
+            "slot_value": "13시 00분",
+            "start_char": 15,
+            "end_char": 22,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [],
+        "fact_check_items": [
+          "실근로시간이 없어 휴게 길이 비교 보류"
+        ],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "휴게시간 | 기간의정함없음 | 휴게 : 12시 00분 ~ 13시 00분",
+        "check_point": "휴게 시각·길이",
+        "additional_queries": [],
+        "candidate_references": [
+          {
+            "ref_id": "L03",
+            "law_name": "근로기준법",
+            "article": "제54조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L27",
+            "law_name": "근로기준법 시행령",
+            "article": "제8조(→법 제93조)",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_005400_20261008_c001",
+          "law_003058_000800_20251023_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C05",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "975f7047ac2a67ef0119458c",
+      "split": "validation",
+      "text": "휴게 : 12:00 ~ 13:00 (1시간)",
+      "item_id": "C05",
+      "item_name": "휴게시간",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정상",
+        "probabilities": {
+          "정상": 0.6174484381061942,
+          "정보공백": 0.24887495709482788,
+          "모호": 0.03495562303334853,
+          "검토필요": 0.09872098176562936
+        },
+        "rule_label": "정상",
+        "hybrid_label": "정상",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": true,
+        "findings": [],
+        "slots": [
+          {
+            "slot_key": "break_start_time",
+            "slot_value": "12:00",
+            "start_char": 5,
+            "end_char": 10,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "break_end_time",
+            "slot_value": "13:00",
+            "start_char": 13,
+            "end_char": 18,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "break_duration",
+            "slot_value": "1시간",
+            "start_char": 20,
+            "end_char": 23,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [],
+        "fact_check_items": [
+          "실근로시간이 없어 휴게 길이 비교 보류"
+        ],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "휴게시간 | 기간의정함없음 | 휴게 : 12:00 ~ 13:00 (1시간)",
+        "check_point": "휴게 시각·길이",
+        "additional_queries": [],
+        "candidate_references": [
+          {
+            "ref_id": "L03",
+            "law_name": "근로기준법",
+            "article": "제54조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L27",
+            "law_name": "근로기준법 시행령",
+            "article": "제8조(→법 제93조)",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_005400_20261008_c001",
+          "law_003058_000800_20251023_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C05",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "35c6fd3ca946f67c0e14ba5d",
+      "split": "validation",
+      "text": "휴게시간 : 매일 12시부터 13시까지 1시간",
+      "item_id": "C05",
+      "item_name": "휴게시간",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정상",
+        "probabilities": {
+          "정상": 0.711142503408137,
+          "정보공백": 0.11630224480855154,
+          "모호": 0.03188349302688322,
+          "검토필요": 0.14067175875642832
+        },
+        "rule_label": "정상",
+        "hybrid_label": "정상",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": true,
+        "findings": [],
+        "slots": [
+          {
+            "slot_key": "break_start_time",
+            "slot_value": "12시",
+            "start_char": 10,
+            "end_char": 13,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "break_end_time",
+            "slot_value": "13시",
+            "start_char": 16,
+            "end_char": 19,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "break_duration",
+            "slot_value": "1시간",
+            "start_char": 22,
+            "end_char": 25,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [],
+        "fact_check_items": [
+          "실근로시간이 없어 휴게 길이 비교 보류"
+        ],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "휴게시간 | 기간의정함없음 | 휴게시간 : 매일 12시부터 13시까지 1시간",
+        "check_point": "휴게 시각·길이",
+        "additional_queries": [],
+        "candidate_references": [
+          {
+            "ref_id": "L03",
+            "law_name": "근로기준법",
+            "article": "제54조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L27",
+            "law_name": "근로기준법 시행령",
+            "article": "제8조(→법 제93조)",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_005400_20261008_c001",
+          "law_003058_000800_20251023_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C05",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "6c5eb83b2ec5a3c1973a0526",
+      "split": "validation",
+      "text": "근무일/휴일 : 매주 6일 근무, 주휴일은 부여하지 않으며 주휴수당은 월급에 포함된 것으로 한다.",
+      "item_id": "C06",
+      "item_name": "근무일·휴일",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "검토필요",
+        "probabilities": {
+          "정상": 0.04195086058818421,
+          "정보공백": 0.036537974971231645,
+          "모호": 0.01627576847630704,
+          "검토필요": 0.9052353959642772
+        },
+        "rule_label": "검토필요",
+        "hybrid_label": "검토필요",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": true
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C06-R03",
+            "label": "검토필요",
+            "reason": "주휴일·주휴수당 배제/포함 신호",
+            "legal_basis_ids": [
+              "L04",
+              "L15"
+            ],
+            "trigger": "T2",
+            "strength": "conditional",
+            "fact_check": [
+              "4주 평균 소정근로시간 및 개근, 임금 구성 확인"
+            ],
+            "observed": null,
+            "threshold": null,
+            "evidence": [
+              {
+                "chunk_id": "law_001872_005500_20261008_c001",
+                "law_name": "근로기준법",
+                "article_no": "제55조",
+                "effective_date": "2026-10-08",
+                "valid_until": "",
+                "version_status": "현행",
+                "source_url": "https://www.law.go.kr/법령/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C55%EC%A1%B0"
+              },
+              {
+                "chunk_id": "law_003058_003000_20251023_c001",
+                "law_name": "근로기준법 시행령",
+                "article_no": "제30조",
+                "effective_date": "2025-10-23",
+                "valid_until": "",
+                "version_status": "현행",
+                "source_url": "https://www.law.go.kr/법령/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C30%EC%A1%B0"
+              },
+              {
+                "chunk_id": "law_001872_001800_20261008_c001",
+                "law_name": "근로기준법",
+                "article_no": "제18조",
+                "effective_date": "2026-10-08",
+                "valid_until": "",
+                "version_status": "현행",
+                "source_url": "https://www.law.go.kr/법령/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C18%EC%A1%B0"
+              }
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "weekly_workdays",
+            "slot_value": "주 6일",
+            "start_char": 10,
+            "end_char": 14,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "weekly_holiday",
+            "slot_value": "부여하지 않으며 주휴수당은 월급에 포함된 것으로 한다.",
+            "start_char": 24,
+            "end_char": 54,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [],
+        "fact_check_items": [
+          "4주 평균 소정근로시간 및 개근, 임금 구성 확인"
+        ],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "근무일·휴일 | 기간의정함없음 | 근무일/휴일 : 매주 6일 근무, 주휴일은 부여하지 않으며 주휴수당은 월급에 포함된 것으로 한다.",
+        "check_point": "근무일, 주휴일, 공휴일·근로자의 날",
+        "additional_queries": [
+          "주휴일·주휴수당 배제/포함 신호"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L04",
+            "law_name": "근로기준법",
+            "article": "제55조·시행령 제30조",
+            "mapping_status": "수록",
+            "origin": "rule_trigger"
+          },
+          {
+            "ref_id": "L15",
+            "law_name": "근로기준법",
+            "article": "제18조",
+            "mapping_status": "수록",
+            "origin": "rule_trigger"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L28",
+            "law_name": "노동절 제정에 관한 법률",
+            "article": "(조문 미조회)",
+            "mapping_status": "미수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001700_20261008_c001",
+          "law_001872_001800_20261008_c001",
+          "law_001872_005500_20261008_c001",
+          "law_003058_003000_20251023_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C06",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "6e146992c7607431fcb908c5",
+      "split": "validation",
+      "text": "근무일/휴일 : 주 6일 근무하며 별도의 유급 주휴일은 두지 않는다.",
+      "item_id": "C06",
+      "item_name": "근무일·휴일",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "검토필요",
+        "probabilities": {
+          "정상": 0.04605845519300395,
+          "정보공백": 0.04138298818378743,
+          "모호": 0.017879054716818422,
+          "검토필요": 0.8946795019063903
+        },
+        "rule_label": "정상",
+        "hybrid_label": "검토필요",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": true,
+        "findings": [],
+        "slots": [
+          {
+            "slot_key": "weekly_workdays",
+            "slot_value": "주 6일",
+            "start_char": 9,
+            "end_char": 13,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "weekly_holiday",
+            "slot_value": "두지 않는다.",
+            "start_char": 31,
+            "end_char": 38,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "근무일·휴일 | 기간의정함없음 | 근무일/휴일 : 주 6일 근무하며 별도의 유급 주휴일은 두지 않는다.",
+        "check_point": "근무일, 주휴일, 공휴일·근로자의 날",
+        "additional_queries": [],
+        "candidate_references": [
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L04",
+            "law_name": "근로기준법",
+            "article": "제55조·시행령 제30조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L15",
+            "law_name": "근로기준법",
+            "article": "제18조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L28",
+            "law_name": "노동절 제정에 관한 법률",
+            "article": "(조문 미조회)",
+            "mapping_status": "미수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001700_20261008_c001",
+          "law_001872_001800_20261008_c001",
+          "law_001872_005500_20261008_c001",
+          "law_003058_003000_20251023_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C06",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "e67025faa7447b6b81b85065",
+      "split": "validation",
+      "text": "근무일/휴일 : 월~금 근무, 주휴일은 무급으로 한다.",
+      "item_id": "C06",
+      "item_name": "근무일·휴일",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "검토필요",
+        "probabilities": {
+          "정상": 0.3695839519838279,
+          "정보공백": 0.1884514565537782,
+          "모호": 0.018229546558955704,
+          "검토필요": 0.4237350449034383
+        },
+        "rule_label": "정상",
+        "hybrid_label": "검토필요",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": true,
+        "findings": [],
+        "slots": [
+          {
+            "slot_key": "work_days",
+            "slot_value": "월~금",
+            "start_char": 9,
+            "end_char": 12,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "weekly_holiday",
+            "slot_value": "무급으로 한다.",
+            "start_char": 22,
+            "end_char": 30,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "근무일·휴일 | 기간의정함없음 | 근무일/휴일 : 월~금 근무, 주휴일은 무급으로 한다.",
+        "check_point": "근무일, 주휴일, 공휴일·근로자의 날",
+        "additional_queries": [],
+        "candidate_references": [
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L04",
+            "law_name": "근로기준법",
+            "article": "제55조·시행령 제30조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L15",
+            "law_name": "근로기준법",
+            "article": "제18조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L28",
+            "law_name": "노동절 제정에 관한 법률",
+            "article": "(조문 미조회)",
+            "mapping_status": "미수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001700_20261008_c001",
+          "law_001872_001800_20261008_c001",
+          "law_001872_005500_20261008_c001",
+          "law_003058_003000_20251023_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C06",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "8d573888b812502c98a19ca4",
+      "split": "validation",
+      "text": "임금지급일 : 매월 25일(휴일의 경우는 전날 지급)",
+      "item_id": "C08",
+      "item_name": "임금 지급일",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정상",
+        "probabilities": {
+          "정상": 0.6508558118234592,
+          "정보공백": 0.20267907930946172,
+          "모호": 0.024108352073485936,
+          "검토필요": 0.12235675679359302
+        },
+        "rule_label": "정상",
+        "hybrid_label": "정상",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": true,
+        "findings": [],
+        "slots": [
+          {
+            "slot_key": "payday",
+            "slot_value": "매월 25일",
+            "start_char": 8,
+            "end_char": 14,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "임금 지급일 | 기간의정함없음 | 임금지급일 : 매월 25일(휴일의 경우는 전날 지급)",
+        "check_point": "임금 지급일(매월 1회 이상 일정한 날짜)",
+        "additional_queries": [],
+        "candidate_references": [
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L02",
+            "law_name": "근로기준법",
+            "article": "제43조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L27",
+            "law_name": "근로기준법 시행령",
+            "article": "제8조(→법 제93조)",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001700_20261008_c001",
+          "law_001872_004300_20261008_c001",
+          "law_003058_000800_20251023_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C08",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "8a40e7eeedcfa448353f1ab1",
+      "split": "validation",
+      "text": "임금지급일 : 매월 10일(휴일인 경우 그 전날)",
+      "item_id": "C08",
+      "item_name": "임금 지급일",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정상",
+        "probabilities": {
+          "정상": 0.5862120430613618,
+          "정보공백": 0.2954722193154128,
+          "모호": 0.030274489218133104,
+          "검토필요": 0.08804124840509221
+        },
+        "rule_label": "정상",
+        "hybrid_label": "정상",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": true,
+        "findings": [],
+        "slots": [
+          {
+            "slot_key": "payday",
+            "slot_value": "매월 10일",
+            "start_char": 8,
+            "end_char": 14,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "임금 지급일 | 기간의정함없음 | 임금지급일 : 매월 10일(휴일인 경우 그 전날)",
+        "check_point": "임금 지급일(매월 1회 이상 일정한 날짜)",
+        "additional_queries": [],
+        "candidate_references": [
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L02",
+            "law_name": "근로기준법",
+            "article": "제43조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L27",
+            "law_name": "근로기준법 시행령",
+            "article": "제8조(→법 제93조)",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001700_20261008_c001",
+          "law_001872_004300_20261008_c001",
+          "law_003058_000800_20251023_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C08",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "6b9f1a81245d6f6103573e21",
+      "split": "validation",
+      "text": "임금지급일 : 매월 말일 지급(휴일이면 직전 영업일)",
+      "item_id": "C08",
+      "item_name": "임금 지급일",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정상",
+        "probabilities": {
+          "정상": 0.6848506651656506,
+          "정보공백": 0.16711264512707297,
+          "모호": 0.024035016593684982,
+          "검토필요": 0.12400167311359128
+        },
+        "rule_label": "정상",
+        "hybrid_label": "정상",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": true,
+        "findings": [],
+        "slots": [
+          {
+            "slot_key": "payday",
+            "slot_value": "매월 말일",
+            "start_char": 8,
+            "end_char": 13,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "임금 지급일 | 기간의정함없음 | 임금지급일 : 매월 말일 지급(휴일이면 직전 영업일)",
+        "check_point": "임금 지급일(매월 1회 이상 일정한 날짜)",
+        "additional_queries": [],
+        "candidate_references": [
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L02",
+            "law_name": "근로기준법",
+            "article": "제43조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L27",
+            "law_name": "근로기준법 시행령",
+            "article": "제8조(→법 제93조)",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001700_20261008_c001",
+          "law_001872_004300_20261008_c001",
+          "law_003058_000800_20251023_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C08",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "b87dfa5f914a1aa667bdb74a",
+      "split": "validation",
+      "text": "지급방법 : 근로자 명의 계좌에 입금. 단, 근로자가 입사 1년 이내 퇴사하는 경우 교육비 300만원을 마지막 달 임금에서 공제한다.",
+      "item_id": "C09",
+      "item_name": "임금 지급방법",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정상",
+        "probabilities": {
+          "정상": 0.5268408936971691,
+          "정보공백": 0.06924355584814428,
+          "모호": 0.023896488743786318,
+          "검토필요": 0.3800190617109003
+        },
+        "rule_label": "검토필요",
+        "hybrid_label": "검토필요",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": true
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C09-R05",
+            "label": "검토필요",
+            "reason": "위약금·배상액 예정·전차금 상계 신호",
+            "legal_basis_ids": [
+              "L09",
+              "L10",
+              "L02"
+            ],
+            "trigger": "T4",
+            "strength": "conditional",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": [
+              {
+                "chunk_id": "law_001872_002000_20261008_c001",
+                "law_name": "근로기준법",
+                "article_no": "제20조",
+                "effective_date": "2026-10-08",
+                "valid_until": "",
+                "version_status": "현행",
+                "source_url": "https://www.law.go.kr/법령/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C20%EC%A1%B0"
+              },
+              {
+                "chunk_id": "law_001872_002100_20261008_c001",
+                "law_name": "근로기준법",
+                "article_no": "제21조",
+                "effective_date": "2026-10-08",
+                "valid_until": "",
+                "version_status": "현행",
+                "source_url": "https://www.law.go.kr/법령/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C21%EC%A1%B0"
+              },
+              {
+                "chunk_id": "law_001872_004300_20261008_c001",
+                "law_name": "근로기준법",
+                "article_no": "제43조",
+                "effective_date": "2026-10-08",
+                "valid_until": "",
+                "version_status": "현행",
+                "source_url": "https://www.law.go.kr/법령/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C43%EC%A1%B0"
+              }
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "payment_method",
+            "slot_value": "계좌에 입금. 단",
+            "start_char": 14,
+            "end_char": 23,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "임금 지급방법 | 기간의정함없음 | 지급방법 : 근로자 명의 계좌에 입금. 단, 근로자가 입사 1년 이내 퇴사하는 경우 교육비 300만원을 마지막 달 임금에서 공제한다.",
+        "check_point": "지급방법(직접지급·계좌입금 등)",
+        "additional_queries": [
+          "위약금·배상액 예정·전차금 상계 신호"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L02",
+            "law_name": "근로기준법",
+            "article": "제43조",
+            "mapping_status": "수록",
+            "origin": "rule_trigger"
+          },
+          {
+            "ref_id": "L09",
+            "law_name": "근로기준법",
+            "article": "제20조",
+            "mapping_status": "수록",
+            "origin": "rule_trigger"
+          },
+          {
+            "ref_id": "L10",
+            "law_name": "근로기준법",
+            "article": "제21조",
+            "mapping_status": "수록",
+            "origin": "rule_trigger"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001700_20261008_c001",
+          "law_001872_002000_20261008_c001",
+          "law_001872_002100_20261008_c001",
+          "law_001872_004300_20261008_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C09",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "6fcd511fa64692569144fbe4",
+      "split": "validation",
+      "text": "지급방법 : 근로자 명의 계좌에 입금. 단, 퇴사 30일 전에 통보하지 않으면 마지막 달 임금의 50%를 위약금으로 공제한다.",
+      "item_id": "C09",
+      "item_name": "임금 지급방법",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "검토필요",
+        "probabilities": {
+          "정상": 0.15017452162527253,
+          "정보공백": 0.04181515871859389,
+          "모호": 0.015341538965779934,
+          "검토필요": 0.7926687806903536
+        },
+        "rule_label": "검토필요",
+        "hybrid_label": "검토필요",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": true
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C09-R05",
+            "label": "검토필요",
+            "reason": "위약금·배상액 예정·전차금 상계 신호",
+            "legal_basis_ids": [
+              "L09",
+              "L10",
+              "L02"
+            ],
+            "trigger": "T4",
+            "strength": "conditional",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": [
+              {
+                "chunk_id": "law_001872_002000_20261008_c001",
+                "law_name": "근로기준법",
+                "article_no": "제20조",
+                "effective_date": "2026-10-08",
+                "valid_until": "",
+                "version_status": "현행",
+                "source_url": "https://www.law.go.kr/법령/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C20%EC%A1%B0"
+              },
+              {
+                "chunk_id": "law_001872_002100_20261008_c001",
+                "law_name": "근로기준법",
+                "article_no": "제21조",
+                "effective_date": "2026-10-08",
+                "valid_until": "",
+                "version_status": "현행",
+                "source_url": "https://www.law.go.kr/법령/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C21%EC%A1%B0"
+              },
+              {
+                "chunk_id": "law_001872_004300_20261008_c001",
+                "law_name": "근로기준법",
+                "article_no": "제43조",
+                "effective_date": "2026-10-08",
+                "valid_until": "",
+                "version_status": "현행",
+                "source_url": "https://www.law.go.kr/법령/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C43%EC%A1%B0"
+              }
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "payment_method",
+            "slot_value": "계좌에 입금. 단",
+            "start_char": 14,
+            "end_char": 23,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "임금 지급방법 | 기간의정함없음 | 지급방법 : 근로자 명의 계좌에 입금. 단, 퇴사 30일 전에 통보하지 않으면 마지막 달 임금의 50%를 위약금으로 공제한다.",
+        "check_point": "지급방법(직접지급·계좌입금 등)",
+        "additional_queries": [
+          "위약금·배상액 예정·전차금 상계 신호"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L02",
+            "law_name": "근로기준법",
+            "article": "제43조",
+            "mapping_status": "수록",
+            "origin": "rule_trigger"
+          },
+          {
+            "ref_id": "L09",
+            "law_name": "근로기준법",
+            "article": "제20조",
+            "mapping_status": "수록",
+            "origin": "rule_trigger"
+          },
+          {
+            "ref_id": "L10",
+            "law_name": "근로기준법",
+            "article": "제21조",
+            "mapping_status": "수록",
+            "origin": "rule_trigger"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001700_20261008_c001",
+          "law_001872_002000_20261008_c001",
+          "law_001872_002100_20261008_c001",
+          "law_001872_004300_20261008_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C09",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "109f727fbd32014c5a27ffde",
+      "split": "validation",
+      "text": "지급방법 : 근로자 명의 계좌에 입금하되, 회사 비품 파손 시 그 금액을 임금에서 공제한다.",
+      "item_id": "C09",
+      "item_name": "임금 지급방법",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정상",
+        "probabilities": {
+          "정상": 0.7368533589636673,
+          "정보공백": 0.09340233711712279,
+          "모호": 0.029098844406670384,
+          "검토필요": 0.14064545951253948
+        },
+        "rule_label": "검토필요",
+        "hybrid_label": "검토필요",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": true
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C09-R04",
+            "label": "검토필요",
+            "reason": "임금 직접·통화·전액 지급 원칙 검토",
+            "legal_basis_ids": [
+              "L02"
+            ],
+            "trigger": "T4",
+            "strength": "conditional",
+            "fact_check": [
+              "공제 근거 확인"
+            ],
+            "observed": null,
+            "threshold": null,
+            "evidence": [
+              {
+                "chunk_id": "law_001872_004300_20261008_c001",
+                "law_name": "근로기준법",
+                "article_no": "제43조",
+                "effective_date": "2026-10-08",
+                "valid_until": "",
+                "version_status": "현행",
+                "source_url": "https://www.law.go.kr/법령/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C43%EC%A1%B0"
+              }
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "payment_method",
+            "slot_value": "계좌에 입금하되",
+            "start_char": 14,
+            "end_char": 22,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [],
+        "fact_check_items": [
+          "공제 근거 확인"
+        ],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "임금 지급방법 | 기간의정함없음 | 지급방법 : 근로자 명의 계좌에 입금하되, 회사 비품 파손 시 그 금액을 임금에서 공제한다.",
+        "check_point": "지급방법(직접지급·계좌입금 등)",
+        "additional_queries": [
+          "임금 직접·통화·전액 지급 원칙 검토"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L02",
+            "law_name": "근로기준법",
+            "article": "제43조",
+            "mapping_status": "수록",
+            "origin": "rule_trigger"
+          },
+          {
+            "ref_id": "L09",
+            "law_name": "근로기준법",
+            "article": "제20조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L10",
+            "law_name": "근로기준법",
+            "article": "제21조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001700_20261008_c001",
+          "law_001872_002000_20261008_c001",
+          "law_001872_002100_20261008_c001",
+          "law_001872_004300_20261008_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C09",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "dc7d39e2886848b36add62ae",
+      "split": "validation",
+      "text": "회사(이하 “사업주”)와 신규 [근로자명](이하 “근로자”)는 다음과 같이 근로계약을 체결한다. / 계약 체결일 / (사업주) 담당자 (서명) / (근로자) [근로자명] 입사자 (서명)",
+      "item_id": "C11",
+      "item_name": "계약 당사자",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정상",
+        "probabilities": {
+          "정상": 0.5651071411382577,
+          "정보공백": 0.33299421585597244,
+          "모호": 0.03451841800878994,
+          "검토필요": 0.06738022499698006
+        },
+        "rule_label": "정보공백",
+        "hybrid_label": "정상",
+        "flags": {
+          "flag_missing": true,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C11-M01",
+            "label": "정보공백",
+            "reason": "필수/확인 슬롯 누락 후보: business_name, contract_date",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "soft",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "employee_name",
+            "slot_value": "[근로자명]",
+            "start_char": 17,
+            "end_char": 23,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "signature",
+            "slot_value": "서명/날인 표기",
+            "start_char": null,
+            "end_char": null,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [
+          "business_name",
+          "contract_date"
+        ],
+        "threshold_observations": [],
+        "fact_check_items": [
+          "서명 표식은 실제 서명·날인 확인을 대신하지 않음",
+          "슬롯 추출 실패와 실제 누락 구분 필요"
+        ],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "계약 당사자 | 기간의정함없음 | 회사(이하 “사업주”)와 신규 [근로자명](이하 “근로자”)는 다음과 같이 근로계약을 체결한다. / 계약 체결일 / (사업주) 담당자 (서명) / (근로자) [근로자명] 입사자 (서명)",
+        "check_point": "사업주·근로자 정보, 작성일, 서명",
+        "additional_queries": [
+          "필수/확인 슬롯 누락 후보: business_name, contract_date"
+        ],
+        "candidate_references": [],
+        "candidate_law_chunk_ids": [],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C11",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "9809ebcc4177611368099bd3",
+      "split": "validation",
+      "text": "당사(이하 “사업주”)와 입사 [근로자명](이하 “근로자”)는 다음과 같이 근로계약을 체결한다. / 입사일 / (사업주) 인사담당 (서명) / (근로자) [근로자명] 예정자 (서명)",
+      "item_id": "C11",
+      "item_name": "계약 당사자",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정상",
+        "probabilities": {
+          "정상": 0.6172601694786944,
+          "정보공백": 0.2779978286339152,
+          "모호": 0.032007962155879026,
+          "검토필요": 0.07273403973151127
+        },
+        "rule_label": "정보공백",
+        "hybrid_label": "정상",
+        "flags": {
+          "flag_missing": true,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C11-M01",
+            "label": "정보공백",
+            "reason": "필수/확인 슬롯 누락 후보: business_name, contract_date",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "soft",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "employee_name",
+            "slot_value": "[근로자명]",
+            "start_char": 17,
+            "end_char": 23,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "signature",
+            "slot_value": "서명/날인 표기",
+            "start_char": null,
+            "end_char": null,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [
+          "business_name",
+          "contract_date"
+        ],
+        "threshold_observations": [],
+        "fact_check_items": [
+          "서명 표식은 실제 서명·날인 확인을 대신하지 않음",
+          "슬롯 추출 실패와 실제 누락 구분 필요"
+        ],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "계약 당사자 | 기간의정함없음 | 당사(이하 “사업주”)와 입사 [근로자명](이하 “근로자”)는 다음과 같이 근로계약을 체결한다. / 입사일 / (사업주) 인사담당 (서명) / (근로자) [근로자명] 예정자 (서명)",
+        "check_point": "사업주·근로자 정보, 작성일, 서명",
+        "additional_queries": [
+          "필수/확인 슬롯 누락 후보: business_name, contract_date"
+        ],
+        "candidate_references": [],
+        "candidate_law_chunk_ids": [],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C11",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "487463e5b7e688bc5db41402",
+      "split": "validation",
+      "text": "회사와 직원은 다음과 같이 근로계약을 체결한다. / 근무 시작일 / (사업주) 회사 담당자 (서명) / (근로자) [근로자명] (서명)",
+      "item_id": "C11",
+      "item_name": "계약 당사자",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정상",
+        "probabilities": {
+          "정상": 0.5365447151329201,
+          "정보공백": 0.3552697755726817,
+          "모호": 0.035740086838456614,
+          "검토필요": 0.0724454224559416
+        },
+        "rule_label": "정보공백",
+        "hybrid_label": "정상",
+        "flags": {
+          "flag_missing": true,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C11-M01",
+            "label": "정보공백",
+            "reason": "필수/확인 슬롯 누락 후보: business_name, contract_date",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "soft",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "employee_name",
+            "slot_value": "[근로자명]",
+            "start_char": 64,
+            "end_char": 70,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "signature",
+            "slot_value": "서명/날인 표기",
+            "start_char": null,
+            "end_char": null,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [
+          "business_name",
+          "contract_date"
+        ],
+        "threshold_observations": [],
+        "fact_check_items": [
+          "서명 표식은 실제 서명·날인 확인을 대신하지 않음",
+          "슬롯 추출 실패와 실제 누락 구분 필요"
+        ],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "계약 당사자 | 기간의정함없음 | 회사와 직원은 다음과 같이 근로계약을 체결한다. / 근무 시작일 / (사업주) 회사 담당자 (서명) / (근로자) [근로자명] (서명)",
+        "check_point": "사업주·근로자 정보, 작성일, 서명",
+        "additional_queries": [
+          "필수/확인 슬롯 누락 후보: business_name, contract_date"
+        ],
+        "candidate_references": [],
+        "candidate_law_chunk_ids": [],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C11",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "35f94bb08dca1fecf194d0cf",
+      "split": "validation",
+      "text": "사회보험 적용여부 : 필요 시 회사 판단에 따라 가입",
+      "item_id": "C12",
+      "item_name": "사회보험",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "모호",
+        "probabilities": {
+          "정상": 0.020062380518523555,
+          "정보공백": 0.022086185399378958,
+          "모호": 0.9278682011783019,
+          "검토필요": 0.02998323290379558
+        },
+        "rule_label": "정상",
+        "hybrid_label": "모호",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": true,
+        "findings": [],
+        "slots": [
+          {
+            "slot_key": "insurance_status",
+            "slot_value": "필요 시 회사 판단에 따라 가입",
+            "start_char": 12,
+            "end_char": 29,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "사회보험 | 기간의정함없음 | 사회보험 적용여부 : 필요 시 회사 판단에 따라 가입",
+        "check_point": "4대보험 적용 및 예외 사유 기재",
+        "additional_queries": [],
+        "candidate_references": [
+          {
+            "ref_id": "L25",
+            "law_name": "고용보험법",
+            "article": "제10조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L30",
+            "law_name": "산업재해보상보험법",
+            "article": "제6조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L31",
+            "law_name": "국민연금법",
+            "article": "제8조",
+            "mapping_status": "미수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L32",
+            "law_name": "국민건강보험법",
+            "article": "제6조②",
+            "mapping_status": "미수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001760_000600_20260701_c001",
+          "law_001761_001000_20260918_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C12",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "5dc6f4090b5c76f9bf44ff65",
+      "split": "validation",
+      "text": "사회보험 적용여부 : 회사 규정에 따라 추후 결정",
+      "item_id": "C12",
+      "item_name": "사회보험",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "모호",
+        "probabilities": {
+          "정상": 0.0184727316008977,
+          "정보공백": 0.021283274944499088,
+          "모호": 0.9300327227016648,
+          "검토필요": 0.030211270752938377
+        },
+        "rule_label": "모호",
+        "hybrid_label": "모호",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": true,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C12-R02",
+            "label": "모호",
+            "reason": "객관적으로 특정하기 어려운 표현",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "soft",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [],
+        "missing_slots": [
+          "insurance_status"
+        ],
+        "threshold_observations": [],
+        "fact_check_items": [
+          "슬롯 추출 실패와 실제 누락 구분 필요"
+        ],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "사회보험 | 기간의정함없음 | 사회보험 적용여부 : 회사 규정에 따라 추후 결정",
+        "check_point": "4대보험 적용 및 예외 사유 기재",
+        "additional_queries": [
+          "객관적으로 특정하기 어려운 표현"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L25",
+            "law_name": "고용보험법",
+            "article": "제10조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L30",
+            "law_name": "산업재해보상보험법",
+            "article": "제6조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L31",
+            "law_name": "국민연금법",
+            "article": "제8조",
+            "mapping_status": "미수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L32",
+            "law_name": "국민건강보험법",
+            "article": "제6조②",
+            "mapping_status": "미수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001760_000600_20260701_c001",
+          "law_001761_001000_20260918_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C12",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "a0b48db8ef05fc5a29c9c562",
+      "split": "validation",
+      "text": "사회보험 적용여부 : 근무 기간을 보아 적절히 가입 처리",
+      "item_id": "C12",
+      "item_name": "사회보험",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "모호",
+        "probabilities": {
+          "정상": 0.052589719408855484,
+          "정보공백": 0.029487468492472798,
+          "모호": 0.8849246890066026,
+          "검토필요": 0.03299812309206914
+        },
+        "rule_label": "모호",
+        "hybrid_label": "모호",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": true,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C12-R02",
+            "label": "모호",
+            "reason": "객관적으로 특정하기 어려운 표현",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "soft",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "insurance_status",
+            "slot_value": "근무 기간을 보아 적절히 가입 처리",
+            "start_char": 12,
+            "end_char": 31,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "사회보험 | 기간의정함없음 | 사회보험 적용여부 : 근무 기간을 보아 적절히 가입 처리",
+        "check_point": "4대보험 적용 및 예외 사유 기재",
+        "additional_queries": [
+          "객관적으로 특정하기 어려운 표현"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L25",
+            "law_name": "고용보험법",
+            "article": "제10조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L30",
+            "law_name": "산업재해보상보험법",
+            "article": "제6조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L31",
+            "law_name": "국민연금법",
+            "article": "제8조",
+            "mapping_status": "미수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L32",
+            "law_name": "국민건강보험법",
+            "article": "제6조②",
+            "mapping_status": "미수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001760_000600_20260701_c001",
+          "law_001761_001000_20260918_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C12",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "2aa8b2808a136b01b520134a",
+      "split": "validation",
+      "text": "근로계약기간 : 2026년 3월 2일부터 2028년 12월 31일까지",
+      "item_id": "C01",
+      "item_name": "계약기간",
+      "contract_type": "기간의정함있음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정상",
+        "probabilities": {
+          "정상": 0.7520682413462816,
+          "정보공백": 0.10401632342849076,
+          "모호": 0.03266605501712457,
+          "검토필요": 0.11124938020810314
+        },
+        "rule_label": "검토필요",
+        "hybrid_label": "검토필요",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": true
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C01-R04",
+            "label": "검토필요",
+            "reason": "기간제 사용기간 상한 초과 가능성",
+            "legal_basis_ids": [
+              "L16"
+            ],
+            "trigger": "T1",
+            "strength": "conditional",
+            "fact_check": [
+              "계속근로기간·법정 예외 확인"
+            ],
+            "observed": null,
+            "threshold": null,
+            "evidence": [
+              {
+                "chunk_id": "law_010356_000400_20210518_c001",
+                "law_name": "기간제 및 단시간근로자 보호 등에 관한 법률",
+                "article_no": "제4조",
+                "effective_date": "2021-05-18",
+                "valid_until": "",
+                "version_status": "현행",
+                "source_url": "https://www.law.go.kr/법령/%EA%B8%B0%EA%B0%84%EC%A0%9C%EB%B0%8F%EB%8B%A8%EC%8B%9C%EA%B0%84%EA%B7%BC%EB%A1%9C%EC%9E%90%EB%B3%B4%ED%98%B8%EB%93%B1%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0/%EC%A0%9C4%EC%A1%B0"
+              }
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "start_date",
+            "slot_value": "2026년 3월 2일",
+            "start_char": 9,
+            "end_char": 20,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "end_date",
+            "slot_value": "2028년 12월 31일",
+            "start_char": 23,
+            "end_char": 36,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [
+          {
+            "key": "fixed_term_years",
+            "value": 2,
+            "effective_date": "2021-05-18",
+            "expiration_date": "2026-11-26",
+            "source_url": "https://www.law.go.kr/법령/%EA%B8%B0%EA%B0%84%EC%A0%9C%EB%B0%8F%EB%8B%A8%EC%8B%9C%EA%B0%84%EA%B7%BC%EB%A1%9C%EC%9E%90%EB%B3%B4%ED%98%B8%EB%93%B1%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0/%EC%A0%9C4%EC%A1%B0"
+          }
+        ],
+        "fact_check_items": [
+          "계속근로기간·법정 예외 확인"
+        ],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "계약기간 | 기간의정함있음 | 근로계약기간 : 2026년 3월 2일부터 2028년 12월 31일까지",
+        "check_point": "근로개시일 / (기간제) 종료일",
+        "additional_queries": [
+          "기간제 사용기간 상한 초과 가능성"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L16",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제4조",
+            "mapping_status": "수록",
+            "origin": "rule_trigger"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L20",
+            "law_name": "근로기준법",
+            "article": "제23조①·제26조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L26",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제24조②2호",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_002300_20261008_c001",
+          "law_001872_002600_20261008_c001",
+          "law_010356_000400_20210518_c001",
+          "law_010356_001700_20210518_c001",
+          "law_010356_002400_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C01",
+          "contract_type_hint": "기간의정함있음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "7f16a5183b18bd73a8dd0ee3",
+      "split": "validation",
+      "text": "근로계약기간 : 2026년 3월 2일부터 2029년 3월 1일까지(3년)",
+      "item_id": "C01",
+      "item_name": "계약기간",
+      "contract_type": "기간의정함있음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정상",
+        "probabilities": {
+          "정상": 0.7289419320254872,
+          "정보공백": 0.124417966978558,
+          "모호": 0.0327975238080284,
+          "검토필요": 0.11384257718792638
+        },
+        "rule_label": "검토필요",
+        "hybrid_label": "검토필요",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": true
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C01-R04",
+            "label": "검토필요",
+            "reason": "기간제 사용기간 상한 초과 가능성",
+            "legal_basis_ids": [
+              "L16"
+            ],
+            "trigger": "T1",
+            "strength": "conditional",
+            "fact_check": [
+              "계속근로기간·법정 예외 확인"
+            ],
+            "observed": null,
+            "threshold": null,
+            "evidence": [
+              {
+                "chunk_id": "law_010356_000400_20210518_c001",
+                "law_name": "기간제 및 단시간근로자 보호 등에 관한 법률",
+                "article_no": "제4조",
+                "effective_date": "2021-05-18",
+                "valid_until": "",
+                "version_status": "현행",
+                "source_url": "https://www.law.go.kr/법령/%EA%B8%B0%EA%B0%84%EC%A0%9C%EB%B0%8F%EB%8B%A8%EC%8B%9C%EA%B0%84%EA%B7%BC%EB%A1%9C%EC%9E%90%EB%B3%B4%ED%98%B8%EB%93%B1%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0/%EC%A0%9C4%EC%A1%B0"
+              }
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "start_date",
+            "slot_value": "2026년 3월 2일",
+            "start_char": 9,
+            "end_char": 20,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "end_date",
+            "slot_value": "2029년 3월 1일",
+            "start_char": 23,
+            "end_char": 34,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [
+          {
+            "key": "fixed_term_years",
+            "value": 2,
+            "effective_date": "2021-05-18",
+            "expiration_date": "2026-11-26",
+            "source_url": "https://www.law.go.kr/법령/%EA%B8%B0%EA%B0%84%EC%A0%9C%EB%B0%8F%EB%8B%A8%EC%8B%9C%EA%B0%84%EA%B7%BC%EB%A1%9C%EC%9E%90%EB%B3%B4%ED%98%B8%EB%93%B1%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0/%EC%A0%9C4%EC%A1%B0"
+          }
+        ],
+        "fact_check_items": [
+          "계속근로기간·법정 예외 확인"
+        ],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "계약기간 | 기간의정함있음 | 근로계약기간 : 2026년 3월 2일부터 2029년 3월 1일까지(3년)",
+        "check_point": "근로개시일 / (기간제) 종료일",
+        "additional_queries": [
+          "기간제 사용기간 상한 초과 가능성"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L16",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제4조",
+            "mapping_status": "수록",
+            "origin": "rule_trigger"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L20",
+            "law_name": "근로기준법",
+            "article": "제23조①·제26조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L26",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제24조②2호",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_002300_20261008_c001",
+          "law_001872_002600_20261008_c001",
+          "law_010356_000400_20210518_c001",
+          "law_010356_001700_20210518_c001",
+          "law_010356_002400_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C01",
+          "contract_type_hint": "기간의정함있음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "f5892bffc7932a9c8df1a6b8",
+      "split": "validation",
+      "text": "근로계약기간 : 2026년 3월 2일부터 1년 단위로 갱신하여 최대 4년까지 사용한다",
+      "item_id": "C01",
+      "item_name": "계약기간",
+      "contract_type": "기간의정함있음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정상",
+        "probabilities": {
+          "정상": 0.738291337177644,
+          "정보공백": 0.07369141085853861,
+          "모호": 0.02953007440540598,
+          "검토필요": 0.15848717755841155
+        },
+        "rule_label": "정보공백",
+        "hybrid_label": "정상",
+        "flags": {
+          "flag_missing": true,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C01-M01",
+            "label": "정보공백",
+            "reason": "필수/확인 슬롯 누락 후보: end_date",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "soft",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "start_date",
+            "slot_value": "2026년 3월 2일",
+            "start_char": 9,
+            "end_char": 20,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [
+          "end_date"
+        ],
+        "threshold_observations": [],
+        "fact_check_items": [
+          "슬롯 추출 실패와 실제 누락 구분 필요"
+        ],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "계약기간 | 기간의정함있음 | 근로계약기간 : 2026년 3월 2일부터 1년 단위로 갱신하여 최대 4년까지 사용한다",
+        "check_point": "근로개시일 / (기간제) 종료일",
+        "additional_queries": [
+          "필수/확인 슬롯 누락 후보: end_date"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L16",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제4조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L20",
+            "law_name": "근로기준법",
+            "article": "제23조①·제26조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L26",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제24조②2호",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_002300_20261008_c001",
+          "law_001872_002600_20261008_c001",
+          "law_010356_000400_20210518_c001",
+          "law_010356_001700_20210518_c001",
+          "law_010356_002400_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C01",
+          "contract_type_hint": "기간의정함있음"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "e33c09b8ef54e9b1b207caad",
+      "split": "validation",
+      "text": "근로일 및 근로일별 근로시간 : 월·수·금 각 5시간, 업무 시작 10시 00분, 업무 종료 16시 00분, 휴게 13시 00분 ~ 14시 00분 (1주 15시간)",
+      "item_id": "C04",
+      "item_name": "근로시간",
+      "contract_type": "단시간근로자",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정상",
+        "probabilities": {
+          "정상": 0.7003778097823355,
+          "정보공백": 0.139760805116083,
+          "모호": 0.02326947854253783,
+          "검토필요": 0.13659190655904355
+        },
+        "rule_label": "정상",
+        "hybrid_label": "정상",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": true,
+        "findings": [],
+        "slots": [
+          {
+            "slot_key": "work_start_time",
+            "slot_value": "10시 00분",
+            "start_char": 37,
+            "end_char": 44,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "work_end_time",
+            "slot_value": "16시 00분",
+            "start_char": 52,
+            "end_char": 59,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "daily_hours",
+            "slot_value": "각 5시간",
+            "start_char": 24,
+            "end_char": 29,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "weekly_hours",
+            "slot_value": "1주 15시간",
+            "start_char": 83,
+            "end_char": 90,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "workday_schedule",
+            "slot_value": "월·수·금 각 5시간, 업무 시작 10시 00분, 업무 종료 16시 00분, 휴게 13시 00분 ~ 14시 00분 (1주 15시간)",
+            "start_char": 18,
+            "end_char": 91,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "work_days",
+            "slot_value": "월·수·금",
+            "start_char": 18,
+            "end_char": 23,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "per_day_hours",
+            "slot_value": "각 5시간",
+            "start_char": 24,
+            "end_char": 29,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [
+          {
+            "key": "daily_regular_hours",
+            "value": 8,
+            "effective_date": "2026-10-08",
+            "expiration_date": "2026-11-26",
+            "source_url": "https://www.law.go.kr/법령/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C50%EC%A1%B0"
+          },
+          {
+            "key": "weekly_regular_hours",
+            "value": 40,
+            "effective_date": "2026-10-08",
+            "expiration_date": "2026-11-26",
+            "source_url": "https://www.law.go.kr/법령/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C50%EC%A1%B0"
+          }
+        ],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "근로시간 | 단시간근로자 | 근로일 및 근로일별 근로시간 : 월·수·금 각 5시간, 업무 시작 10시 00분, 업무 종료 16시 00분, 휴게 13시 00분 ~ 14시 00분 (1주 15시간)",
+        "check_point": "시업·종업 시각, 소정근로시간(1일/1주), 단시간은 근로일별 시간",
+        "additional_queries": [],
+        "candidate_references": [
+          {
+            "ref_id": "G02",
+            "law_name": "표준근로계약서 안내문(7쪽)",
+            "article": "주의사항",
+            "mapping_status": "안내문",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "G03",
+            "law_name": "표준근로계약서 안내문(7쪽)",
+            "article": "주의사항",
+            "mapping_status": "안내문",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L05",
+            "law_name": "근로기준법",
+            "article": "제50조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L06",
+            "law_name": "근로기준법",
+            "article": "제53조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L07",
+            "law_name": "근로기준법",
+            "article": "제56조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L17",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제6조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L26",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제24조②2호",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L27",
+            "law_name": "근로기준법 시행령",
+            "article": "제8조(→법 제93조)",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001700_20261008_c001",
+          "law_001872_005000_20261008_c001",
+          "law_001872_005300_20261008_c001",
+          "law_001872_005600_20261008_c001",
+          "law_003058_000800_20251023_c001",
+          "law_010356_000600_20210518_c001",
+          "law_010356_001700_20210518_c001",
+          "law_010356_002400_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C04",
+          "contract_type_hint": "단시간근로자"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "9656bbc8cf97a72e2e88619c",
+      "split": "validation",
+      "text": "근로일 및 근로일별 근로시간 : 월요일·수요일·금요일, 각 10:00~16:00(휴게 13:00~14:00 제외 5시간), 주 15시간",
+      "item_id": "C04",
+      "item_name": "근로시간",
+      "contract_type": "단시간근로자",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정상",
+        "probabilities": {
+          "정상": 0.581068433240882,
+          "정보공백": 0.16125462535482446,
+          "모호": 0.022721777510081167,
+          "검토필요": 0.23495516389421237
+        },
+        "rule_label": "정상",
+        "hybrid_label": "정상",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": true,
+        "findings": [],
+        "slots": [
+          {
+            "slot_key": "work_start_time",
+            "slot_value": "10:00",
+            "start_char": 33,
+            "end_char": 38,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "work_end_time",
+            "slot_value": "16:00",
+            "start_char": 39,
+            "end_char": 44,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "weekly_hours",
+            "slot_value": "주 15시간",
+            "start_char": 69,
+            "end_char": 75,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "workday_schedule",
+            "slot_value": "월요일·수요일·금요일, 각 10:00~16:00(휴게 13:00~14:00 제외 5시간), 주 15시간",
+            "start_char": 18,
+            "end_char": 75,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "work_days",
+            "slot_value": "월요일·수요일·금요일",
+            "start_char": 18,
+            "end_char": 29,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "per_day_hours",
+            "slot_value": "5시간)",
+            "start_char": 63,
+            "end_char": 67,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [
+          {
+            "key": "weekly_regular_hours",
+            "value": 40,
+            "effective_date": "2026-10-08",
+            "expiration_date": "2026-11-26",
+            "source_url": "https://www.law.go.kr/법령/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C50%EC%A1%B0"
+          }
+        ],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "근로시간 | 단시간근로자 | 근로일 및 근로일별 근로시간 : 월요일·수요일·금요일, 각 10:00~16:00(휴게 13:00~14:00 제외 5시간), 주 15시간",
+        "check_point": "시업·종업 시각, 소정근로시간(1일/1주), 단시간은 근로일별 시간",
+        "additional_queries": [],
+        "candidate_references": [
+          {
+            "ref_id": "G02",
+            "law_name": "표준근로계약서 안내문(7쪽)",
+            "article": "주의사항",
+            "mapping_status": "안내문",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "G03",
+            "law_name": "표준근로계약서 안내문(7쪽)",
+            "article": "주의사항",
+            "mapping_status": "안내문",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L05",
+            "law_name": "근로기준법",
+            "article": "제50조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L06",
+            "law_name": "근로기준법",
+            "article": "제53조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L07",
+            "law_name": "근로기준법",
+            "article": "제56조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L17",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제6조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L26",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제24조②2호",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L27",
+            "law_name": "근로기준법 시행령",
+            "article": "제8조(→법 제93조)",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001700_20261008_c001",
+          "law_001872_005000_20261008_c001",
+          "law_001872_005300_20261008_c001",
+          "law_001872_005600_20261008_c001",
+          "law_003058_000800_20251023_c001",
+          "law_010356_000600_20210518_c001",
+          "law_010356_001700_20210518_c001",
+          "law_010356_002400_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C04",
+          "contract_type_hint": "단시간근로자"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "f195cbc31afa31d8154dbe53",
+      "split": "validation",
+      "text": "근로일 및 근로일별 근로시간 : 주 3일(월·수·금) 근무, 시업 10시 00분·종업 16시 00분, 1일 5시간(휴게 1시간 제외)",
+      "item_id": "C04",
+      "item_name": "근로시간",
+      "contract_type": "단시간근로자",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "정상",
+        "probabilities": {
+          "정상": 0.5422786140515528,
+          "정보공백": 0.16382577046009245,
+          "모호": 0.0202542673487636,
+          "검토필요": 0.27364134813959123
+        },
+        "rule_label": "정상",
+        "hybrid_label": "정상",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": true,
+        "findings": [],
+        "slots": [
+          {
+            "slot_key": "work_start_time",
+            "slot_value": "10시 00분",
+            "start_char": 37,
+            "end_char": 44,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "work_end_time",
+            "slot_value": "16시 00분",
+            "start_char": 48,
+            "end_char": 55,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "daily_hours",
+            "slot_value": "1일 5시간",
+            "start_char": 57,
+            "end_char": 63,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "workday_schedule",
+            "slot_value": "주 3일(월·수·금) 근무, 시업 10시 00분·종업 16시 00분, 1일 5시간(휴게 1시간 제외)",
+            "start_char": 18,
+            "end_char": 74,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "work_days",
+            "slot_value": "월·수·금",
+            "start_char": 23,
+            "end_char": 28,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "per_day_hours",
+            "slot_value": "1일 5시간",
+            "start_char": 57,
+            "end_char": 63,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [
+          {
+            "key": "daily_regular_hours",
+            "value": 8,
+            "effective_date": "2026-10-08",
+            "expiration_date": "2026-11-26",
+            "source_url": "https://www.law.go.kr/법령/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C50%EC%A1%B0"
+          }
+        ],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "근로시간 | 단시간근로자 | 근로일 및 근로일별 근로시간 : 주 3일(월·수·금) 근무, 시업 10시 00분·종업 16시 00분, 1일 5시간(휴게 1시간 제외)",
+        "check_point": "시업·종업 시각, 소정근로시간(1일/1주), 단시간은 근로일별 시간",
+        "additional_queries": [],
+        "candidate_references": [
+          {
+            "ref_id": "G02",
+            "law_name": "표준근로계약서 안내문(7쪽)",
+            "article": "주의사항",
+            "mapping_status": "안내문",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "G03",
+            "law_name": "표준근로계약서 안내문(7쪽)",
+            "article": "주의사항",
+            "mapping_status": "안내문",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L05",
+            "law_name": "근로기준법",
+            "article": "제50조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L06",
+            "law_name": "근로기준법",
+            "article": "제53조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L07",
+            "law_name": "근로기준법",
+            "article": "제56조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L17",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제6조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L26",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제24조②2호",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L27",
+            "law_name": "근로기준법 시행령",
+            "article": "제8조(→법 제93조)",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001700_20261008_c001",
+          "law_001872_005000_20261008_c001",
+          "law_001872_005300_20261008_c001",
+          "law_001872_005600_20261008_c001",
+          "law_003058_000800_20251023_c001",
+          "law_010356_000600_20210518_c001",
+          "law_010356_001700_20210518_c001",
+          "law_010356_002400_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C04",
+          "contract_type_hint": "단시간근로자"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "56dbfa12cfd4cfa03bd084ba",
+      "split": "validation",
+      "text": "시간급 : 11,000원, 상여금 : 없음, 그 밖의 수당 : 없음",
+      "item_id": "C07",
+      "item_name": "임금",
+      "contract_type": "단시간근로자",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "검토필요",
+        "probabilities": {
+          "정상": 0.04575888096489485,
+          "정보공백": 0.06663202599160366,
+          "모호": 0.021945765121927984,
+          "검토필요": 0.8656633279215736
+        },
+        "rule_label": "정상",
+        "hybrid_label": "검토필요",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": true,
+        "findings": [],
+        "slots": [
+          {
+            "slot_key": "wage_type",
+            "slot_value": "시간급",
+            "start_char": 0,
+            "end_char": 3,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "wage_amount_1",
+            "slot_value": "11,000원",
+            "start_char": 6,
+            "end_char": 13,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "bonus",
+            "slot_value": "없음",
+            "start_char": 21,
+            "end_char": 23,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [
+          {
+            "key": "minimum_wage",
+            "value": 10320,
+            "effective_date": "2026-01-01",
+            "expiration_date": "2026-12-31",
+            "source_url": "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do"
+          }
+        ],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "임금 | 단시간근로자 | 시간급 : 11,000원, 상여금 : 없음, 그 밖의 수당 : 없음",
+        "check_point": "임금액, 구성항목(기본급·상여·수당), 계산방법",
+        "additional_queries": [],
+        "candidate_references": [
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L02",
+            "law_name": "근로기준법",
+            "article": "제43조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L07",
+            "law_name": "근로기준법",
+            "article": "제56조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L19",
+            "law_name": "최저임금법",
+            "article": "제6조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L29",
+            "law_name": "최저임금 고시",
+            "article": "고용노동부고시 제2025-47호",
+            "mapping_status": "미수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_000129_000600_20200526_c001",
+          "law_001872_001700_20261008_c001",
+          "law_001872_004300_20261008_c001",
+          "law_001872_005600_20261008_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C07",
+          "contract_type_hint": "단시간근로자"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "38117e6b0ef5d364aaa1dbac",
+      "split": "validation",
+      "text": "시간급 : 11,000원 (상여금 없음, 그 밖의 수당 없음)",
+      "item_id": "C07",
+      "item_name": "임금",
+      "contract_type": "단시간근로자",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "검토필요",
+        "probabilities": {
+          "정상": 0.04507691139065451,
+          "정보공백": 0.06303213980853474,
+          "모호": 0.021752735652513643,
+          "검토필요": 0.8701382131482971
+        },
+        "rule_label": "정상",
+        "hybrid_label": "검토필요",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": true,
+        "findings": [],
+        "slots": [
+          {
+            "slot_key": "wage_type",
+            "slot_value": "시간급",
+            "start_char": 0,
+            "end_char": 3,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "wage_amount_1",
+            "slot_value": "11,000원",
+            "start_char": 6,
+            "end_char": 13,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "bonus",
+            "slot_value": "없음",
+            "start_char": 19,
+            "end_char": 21,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [
+          {
+            "key": "minimum_wage",
+            "value": 10320,
+            "effective_date": "2026-01-01",
+            "expiration_date": "2026-12-31",
+            "source_url": "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do"
+          }
+        ],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "임금 | 단시간근로자 | 시간급 : 11,000원 (상여금 없음, 그 밖의 수당 없음)",
+        "check_point": "임금액, 구성항목(기본급·상여·수당), 계산방법",
+        "additional_queries": [],
+        "candidate_references": [
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L02",
+            "law_name": "근로기준법",
+            "article": "제43조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L07",
+            "law_name": "근로기준법",
+            "article": "제56조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L19",
+            "law_name": "최저임금법",
+            "article": "제6조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L29",
+            "law_name": "최저임금 고시",
+            "article": "고용노동부고시 제2025-47호",
+            "mapping_status": "미수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_000129_000600_20200526_c001",
+          "law_001872_001700_20261008_c001",
+          "law_001872_004300_20261008_c001",
+          "law_001872_005600_20261008_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C07",
+          "contract_type_hint": "단시간근로자"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "79959ea70f409caf2865d941",
+      "split": "validation",
+      "text": "시간급 : 12,000원, 상여금 : 없음, 그 밖의 수당 : 교통비 월 50,000원",
+      "item_id": "C07",
+      "item_name": "임금",
+      "contract_type": "단시간근로자",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "검토필요",
+        "probabilities": {
+          "정상": 0.12740827230262036,
+          "정보공백": 0.07546292096676686,
+          "모호": 0.015089636583499,
+          "검토필요": 0.7820391701471137
+        },
+        "rule_label": "정상",
+        "hybrid_label": "검토필요",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": true,
+        "findings": [],
+        "slots": [
+          {
+            "slot_key": "wage_type",
+            "slot_value": "시간급",
+            "start_char": 0,
+            "end_char": 3,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "wage_amount_1",
+            "slot_value": "12,000원",
+            "start_char": 6,
+            "end_char": 13,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "wage_amount_2",
+            "slot_value": "50,000원",
+            "start_char": 41,
+            "end_char": 48,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          },
+          {
+            "slot_key": "bonus",
+            "slot_value": "없음",
+            "start_char": 21,
+            "end_char": 23,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [
+          {
+            "key": "minimum_wage",
+            "value": 10320,
+            "effective_date": "2026-01-01",
+            "expiration_date": "2026-12-31",
+            "source_url": "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do"
+          }
+        ],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "임금 | 단시간근로자 | 시간급 : 12,000원, 상여금 : 없음, 그 밖의 수당 : 교통비 월 50,000원",
+        "check_point": "임금액, 구성항목(기본급·상여·수당), 계산방법",
+        "additional_queries": [],
+        "candidate_references": [
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L02",
+            "law_name": "근로기준법",
+            "article": "제43조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L07",
+            "law_name": "근로기준법",
+            "article": "제56조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L19",
+            "law_name": "최저임금법",
+            "article": "제6조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L29",
+            "law_name": "최저임금 고시",
+            "article": "고용노동부고시 제2025-47호",
+            "mapping_status": "미수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_000129_000600_20200526_c001",
+          "law_001872_001700_20261008_c001",
+          "law_001872_004300_20261008_c001",
+          "law_001872_005600_20261008_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C07",
+          "contract_type_hint": "단시간근로자"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "34c3f055d9a58bdf34d4e20a",
+      "split": "validation",
+      "text": "연차유급휴가 : 단시간근로자에게는 연차유급휴가를 부여하지 않는다.",
+      "item_id": "C10",
+      "item_name": "연차·휴가",
+      "contract_type": "단시간근로자",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "검토필요",
+        "probabilities": {
+          "정상": 0.03743831888266191,
+          "정보공백": 0.040639232492649835,
+          "모호": 0.023908888726681638,
+          "검토필요": 0.8980135598980066
+        },
+        "rule_label": "검토필요",
+        "hybrid_label": "검토필요",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": true
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C10-R03",
+            "label": "검토필요",
+            "reason": "연차 권리 제한 신호",
+            "legal_basis_ids": [
+              "L08",
+              "L15"
+            ],
+            "trigger": "T2",
+            "strength": "conditional",
+            "fact_check": [
+              "사업장 규모·주 소정근로시간·근속·출근율 확인"
+            ],
+            "observed": null,
+            "threshold": null,
+            "evidence": [
+              {
+                "chunk_id": "law_001872_006000_20261008_c001",
+                "law_name": "근로기준법",
+                "article_no": "제60조",
+                "effective_date": "2026-10-08",
+                "valid_until": "2027-06-09",
+                "version_status": "현행",
+                "source_url": "https://www.law.go.kr/법령/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C60%EC%A1%B0"
+              },
+              {
+                "chunk_id": "law_001872_001800_20261008_c001",
+                "law_name": "근로기준법",
+                "article_no": "제18조",
+                "effective_date": "2026-10-08",
+                "valid_until": "",
+                "version_status": "현행",
+                "source_url": "https://www.law.go.kr/법령/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C18%EC%A1%B0"
+              }
+            ]
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "leave_standard",
+            "slot_value": "단시간근로자에게는 연차유급휴가를 부여하지 않는다.",
+            "start_char": 9,
+            "end_char": 36,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [],
+        "fact_check_items": [
+          "사업장 규모·주 소정근로시간·근속·출근율 확인"
+        ],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "연차·휴가 | 단시간근로자 | 연차유급휴가 : 단시간근로자에게는 연차유급휴가를 부여하지 않는다.",
+        "check_point": "연차유급휴가 부여 기준",
+        "additional_queries": [
+          "연차 권리 제한 신호"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L08",
+            "law_name": "근로기준법",
+            "article": "제60조",
+            "mapping_status": "수록",
+            "origin": "rule_trigger"
+          },
+          {
+            "ref_id": "L15",
+            "law_name": "근로기준법",
+            "article": "제18조",
+            "mapping_status": "수록",
+            "origin": "rule_trigger"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001700_20261008_c001",
+          "law_001872_001800_20261008_c001",
+          "law_001872_006000_20261008_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C10",
+          "contract_type_hint": "단시간근로자"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "349462bcf23252c65f990a86",
+      "split": "validation",
+      "text": "연차유급휴가 : 단시간 근무자는 연차 적용 대상에서 제외한다.",
+      "item_id": "C10",
+      "item_name": "연차·휴가",
+      "contract_type": "단시간근로자",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "검토필요",
+        "probabilities": {
+          "정상": 0.05064288603625365,
+          "정보공백": 0.04074064990701,
+          "모호": 0.026856744848954603,
+          "검토필요": 0.8817597192077817
+        },
+        "rule_label": "정상",
+        "hybrid_label": "검토필요",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": true,
+        "findings": [],
+        "slots": [
+          {
+            "slot_key": "leave_standard",
+            "slot_value": "단시간 근무자는 연차 적용 대상에서 제외한다.",
+            "start_char": 9,
+            "end_char": 34,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "연차·휴가 | 단시간근로자 | 연차유급휴가 : 단시간 근무자는 연차 적용 대상에서 제외한다.",
+        "check_point": "연차유급휴가 부여 기준",
+        "additional_queries": [],
+        "candidate_references": [
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L08",
+            "law_name": "근로기준법",
+            "article": "제60조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L15",
+            "law_name": "근로기준법",
+            "article": "제18조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001700_20261008_c001",
+          "law_001872_001800_20261008_c001",
+          "law_001872_006000_20261008_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C10",
+          "contract_type_hint": "단시간근로자"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "38e04ed84e44e7d88a4fd151",
+      "split": "validation",
+      "text": "연차유급휴가 : 주 3일 근무자이므로 연차유급휴가를 주지 않는다.",
+      "item_id": "C10",
+      "item_name": "연차·휴가",
+      "contract_type": "단시간근로자",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "검토필요",
+        "probabilities": {
+          "정상": 0.03686485936052017,
+          "정보공백": 0.044238729251888834,
+          "모호": 0.025355133472546764,
+          "검토필요": 0.8935412779150441
+        },
+        "rule_label": "정상",
+        "hybrid_label": "검토필요",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": true,
+        "findings": [],
+        "slots": [
+          {
+            "slot_key": "leave_standard",
+            "slot_value": "주 3일 근무자이므로 연차유급휴가를 주지 않는다.",
+            "start_char": 9,
+            "end_char": 36,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [],
+        "fact_check_items": [],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "연차·휴가 | 단시간근로자 | 연차유급휴가 : 주 3일 근무자이므로 연차유급휴가를 주지 않는다.",
+        "check_point": "연차유급휴가 부여 기준",
+        "additional_queries": [],
+        "candidate_references": [
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L08",
+            "law_name": "근로기준법",
+            "article": "제60조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L15",
+            "law_name": "근로기준법",
+            "article": "제18조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001700_20261008_c001",
+          "law_001872_001800_20261008_c001",
+          "law_001872_006000_20261008_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C10",
+          "contract_type_hint": "단시간근로자"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "4e2a504b0545799a41bf7910",
+      "split": "validation",
+      "text": "초과근로에 대한 가산임금률 : 회사 규정에 따름",
+      "item_id": "C15",
+      "item_name": "초과근로 가산임금률",
+      "contract_type": "단시간근로자",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "모호",
+        "probabilities": {
+          "정상": 0.02043413960139431,
+          "정보공백": 0.02468087578613705,
+          "모호": 0.9239565359978503,
+          "검토필요": 0.03092844861461827
+        },
+        "rule_label": "정보공백",
+        "hybrid_label": "모호",
+        "flags": {
+          "flag_missing": true,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C15-M01",
+            "label": "정보공백",
+            "reason": "필수/확인 슬롯 누락 후보: overtime_rate",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "soft",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [],
+        "missing_slots": [
+          "overtime_rate"
+        ],
+        "threshold_observations": [],
+        "fact_check_items": [
+          "슬롯 추출 실패와 실제 누락 구분 필요"
+        ],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "초과근로 가산임금률 | 단시간근로자 | 초과근로에 대한 가산임금률 : 회사 규정에 따름",
+        "check_point": "단시간근로자 초과근로 가산율",
+        "additional_queries": [
+          "필수/확인 슬롯 누락 후보: overtime_rate"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L15",
+            "law_name": "근로기준법",
+            "article": "제18조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L17",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제6조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001800_20261008_c001",
+          "law_010356_000600_20210518_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C15",
+          "contract_type_hint": "단시간근로자"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "9883edca36fb1b700e6fc61f",
+      "split": "validation",
+      "text": "초과근로에 대한 가산임금률 : 회사가 정하는 비율",
+      "item_id": "C15",
+      "item_name": "초과근로 가산임금률",
+      "contract_type": "단시간근로자",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "모호",
+        "probabilities": {
+          "정상": 0.020189432609698063,
+          "정보공백": 0.02150285996987345,
+          "모호": 0.9260639596498497,
+          "검토필요": 0.03224374777057889
+        },
+        "rule_label": "모호",
+        "hybrid_label": "모호",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": true,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C15-R02",
+            "label": "모호",
+            "reason": "객관적으로 특정하기 어려운 표현",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "soft",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [],
+        "missing_slots": [
+          "overtime_rate"
+        ],
+        "threshold_observations": [],
+        "fact_check_items": [
+          "슬롯 추출 실패와 실제 누락 구분 필요"
+        ],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "초과근로 가산임금률 | 단시간근로자 | 초과근로에 대한 가산임금률 : 회사가 정하는 비율",
+        "check_point": "단시간근로자 초과근로 가산율",
+        "additional_queries": [
+          "객관적으로 특정하기 어려운 표현"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L15",
+            "law_name": "근로기준법",
+            "article": "제18조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L17",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제6조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001800_20261008_c001",
+          "law_010356_000600_20210518_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C15",
+          "contract_type_hint": "단시간근로자"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "e68b32ed2a55713073698797",
+      "split": "validation",
+      "text": "초과근로에 대한 가산임금률 : 업계 관행에 따름",
+      "item_id": "C15",
+      "item_name": "초과근로 가산임금률",
+      "contract_type": "단시간근로자",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "모호",
+        "probabilities": {
+          "정상": 0.031972428045087306,
+          "정보공백": 0.029269267509062176,
+          "모호": 0.8995965725401298,
+          "검토필요": 0.039161731905720594
+        },
+        "rule_label": "정보공백",
+        "hybrid_label": "모호",
+        "flags": {
+          "flag_missing": true,
+          "flag_ambiguous": false,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C15-M01",
+            "label": "정보공백",
+            "reason": "필수/확인 슬롯 누락 후보: overtime_rate",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "soft",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [],
+        "missing_slots": [
+          "overtime_rate"
+        ],
+        "threshold_observations": [],
+        "fact_check_items": [
+          "슬롯 추출 실패와 실제 누락 구분 필요"
+        ],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "초과근로 가산임금률 | 단시간근로자 | 초과근로에 대한 가산임금률 : 업계 관행에 따름",
+        "check_point": "단시간근로자 초과근로 가산율",
+        "additional_queries": [
+          "필수/확인 슬롯 누락 후보: overtime_rate"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L15",
+            "law_name": "근로기준법",
+            "article": "제18조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L17",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제6조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          },
+          {
+            "ref_id": "L18",
+            "law_name": "기간제및단시간근로자보호등에관한법률",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001800_20261008_c001",
+          "law_010356_000600_20210518_c001",
+          "law_010356_001700_20210518_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C15",
+          "contract_type_hint": "단시간근로자"
+        }
+      },
+      "rag_result": null
+    },
+    {
+      "request_id": "4bd8f6d4ca9f814d56d163a9",
+      "split": "validation",
+      "text": "계약서 사본의 교부 시기와 방법은 필요 시 사업주와 근로자가 추후 협의하여 정한다.",
+      "item_id": "C13",
+      "item_name": "계약서 교부",
+      "contract_type": "기간의정함없음",
+      "as_of": "2026-11-26",
+      "context": {
+        "as_of": "2026-11-26",
+        "employee_count": null
+      },
+      "stage1": {
+        "setfit_label": "모호",
+        "probabilities": {
+          "정상": 0.0358220969815287,
+          "정보공백": 0.02192428259753698,
+          "모호": 0.9007231713527797,
+          "검토필요": 0.041530449068154514
+        },
+        "rule_label": "모호",
+        "hybrid_label": "모호",
+        "flags": {
+          "flag_missing": false,
+          "flag_ambiguous": true,
+          "flag_legal": false
+        },
+        "rule_no_match": false,
+        "findings": [
+          {
+            "rule_id": "C13-R02",
+            "label": "모호",
+            "reason": "객관적으로 특정하기 어려운 표현",
+            "legal_basis_ids": [],
+            "trigger": null,
+            "strength": "soft",
+            "fact_check": [],
+            "observed": null,
+            "threshold": null,
+            "evidence": []
+          }
+        ],
+        "slots": [
+          {
+            "slot_key": "delivery_clause_text",
+            "slot_value": "계약서 사본의 교부 시기와 방법은 필요 시 사업주와 근로자가 추후 협의하여 정한다.",
+            "start_char": 0,
+            "end_char": 46,
+            "extraction_method": "regex_rule",
+            "is_blank_placeholder": false,
+            "value_status": "candidate_value",
+            "requires_manual_review": true
+          }
+        ],
+        "missing_slots": [],
+        "threshold_observations": [],
+        "fact_check_items": [
+          "실제 서면 또는 전자문서 교부 여부 확인"
+        ],
+        "needs_review": true
+      },
+      "retrieval": {
+        "query": "계약서 교부 | 기간의정함없음 | 계약서 사본의 교부 시기와 방법은 필요 시 사업주와 근로자가 추후 협의하여 정한다.",
+        "check_point": "교부 의무 이행 문구",
+        "additional_queries": [
+          "객관적으로 특정하기 어려운 표현"
+        ],
+        "candidate_references": [
+          {
+            "ref_id": "L01",
+            "law_name": "근로기준법",
+            "article": "제17조",
+            "mapping_status": "수록",
+            "origin": "item_mapping"
+          }
+        ],
+        "candidate_law_chunk_ids": [
+          "law_001872_001700_20261008_c001"
+        ],
+        "filter": {
+          "as_of": "2026-11-26",
+          "item_id_hint": "C13",
+          "contract_type_hint": "기간의정함없음"
+        }
+      },
+      "rag_result": null
+    }
+  ]
+}

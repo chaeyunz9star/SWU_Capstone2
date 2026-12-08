@@ -1,0 +1,321 @@
+# 원본 Colab에 저장된 텍스트 출력 발췌 (재실행 아님)
+원본: train_kure_setfit_hybrid_v1_0_final.ipynb
+stream 및 text/plain 출력 보존. 이미지/HTML/위젯 제외.
+
+--- cell 2 / stdout ---
+Mounted at /content/drive
+전처리 결과: /content/drive/MyDrive/캡디2/labor_contract_preprocessed_v1.2 
+최종 저장: /content/drive/MyDrive/캡디2/Hybrid_v1.0
+
+--- cell 3 / stdout ---
+GPU: Tesla T4
+GPU VRAM (GiB): 14.56
+{'setfit': '1.2.0', 'sentence-transformers': '5.3.0', 'transformers': '4.57.6', 'huggingface-hub': '0.36.2', 'datasets': '4.8.5', 'accelerate': '1.15.0', 'torch': '2.14.1+cu130', 'scikit-learn': '1.6.1', 'pandas': '2.2.3', 'numpy': '2.4.6'}
+
+--- cell 3 / stderr ---
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 5 / stdout ---
+학습: 169 검증: 43
+
+--- cell 5 / stderr ---
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 5 / display_data ---
+       Train  Validation
+label                   
+정상        51          12
+정보공백      39           9
+모호        40          10
+검토필요      39          12
+
+--- cell 5 / stdout ---
+Train/Validation 그룹·해시 교차: 0 / 경계사례 미로드
+
+--- cell 8 / stdout ---
+Writing /content/labor_hybrid_f18aivsf/rules/rule_engine.py
+
+--- cell 9 / stdout ---
+Writing /content/labor_hybrid_f18aivsf/rules/slot_helpers.py
+
+--- cell 10 / stdout ---
+Writing /content/labor_hybrid_f18aivsf/rules/rule_config.json
+
+--- cell 11 / stderr ---
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 12 / stdout ---
+회귀 테스트 23개 PASS
+
+--- cell 16 / stderr ---
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:94: UserWarning: 
+The secret `HF_TOKEN` does not exist in your Colab secrets.
+To authenticate with the Hugging Face Hub, create a token in your settings tab (https://huggingface.co/settings/tokens), set it as secret in your Google Colab and restart your session.
+You will be able to reuse this secret in all of your notebooks.
+Please note that authentication is recommended but still optional to access public models or datasets.
+  warnings.warn(
+
+--- cell 16 / display_data ---
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]
+
+--- cell 16 / display_data ---
+config.json:   0%|          | 0.00/297 [00:00<?, ?B/s]
+
+--- cell 16 / display_data ---
+special_tokens_map.json:   0%|          | 0.00/964 [00:00<?, ?B/s]
+
+--- cell 16 / display_data ---
+README.md: 0.00B [00:00, ?B/s]
+
+--- cell 16 / display_data ---
+config_sentence_transformers.json:   0%|          | 0.00/220 [00:00<?, ?B/s]
+
+--- cell 16 / display_data ---
+modules.json:   0%|          | 0.00/349 [00:00<?, ?B/s]
+
+--- cell 16 / display_data ---
+config.json:   0%|          | 0.00/807 [00:00<?, ?B/s]
+
+--- cell 16 / display_data ---
+sentence_bert_config.json:   0%|          | 0.00/54.0 [00:00<?, ?B/s]
+
+--- cell 16 / display_data ---
+model.safetensors:   0%|          | 0.00/2.27G [00:00<?, ?B/s]
+
+--- cell 16 / stderr ---
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py:1727: DeprecationWarning: hf_xet.download_files() is deprecated. Use XetSession().new_file_download_group().start_download_file() instead.
+  xet_get(
+
+--- cell 16 / display_data ---
+tokenizer_config.json: 0.00B [00:00, ?B/s]
+
+--- cell 16 / display_data ---
+tokenizer.json:   0%|          | 0.00/17.1M [00:00<?, ?B/s]
+
+--- cell 16 / display_data ---
+trainer_state.json: 0.00B [00:00, ?B/s]
+
+--- cell 16 / stdout ---
+기본 모델 commit: 444abe2a0ef1d6fd226b31de0b94133430b4de8e
+
+===== Batch Size 2 =====
+
+--- cell 16 / stderr ---
+model_head.pkl not found in /root/.cache/huggingface/hub/models--nlpai-lab--KURE-v1/snapshots/444abe2a0ef1d6fd226b31de0b94133430b4de8e, initialising classification head with random weights. You should TRAIN this model on a downstream task to use it for predictions and inference.
+Using the `WANDB_DISABLED` environment variable is deprecated and will be removed in v5. Use the --report_to flag to control the integrations used for logging result (for instance --report_to none).
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 16 / display_data ---
+Map:   0%|          | 0/169 [00:00<?, ? examples/s]
+
+--- cell 16 / stderr ---
+***** Running training *****
+  Num unique pairs = 1352
+  Batch size = 2
+  Num epochs = 1
+
+--- cell 16 / display_data ---
+<IPython.core.display.HTML object>
+
+--- cell 16 / stderr ---
+/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_logistic.py:451: DeprecationWarning: scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.
+  opt_res = optimize.minimize(
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 16 / stdout ---
+현재 최적 후보: 2
+Validation Hybrid Macro F1: 0.847420814479638 | 안전성 조건: True
+
+--- cell 16 / stderr ---
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 16 / stdout ---
+
+===== Batch Size 4 =====
+
+--- cell 16 / stderr ---
+model_head.pkl not found in /root/.cache/huggingface/hub/models--nlpai-lab--KURE-v1/snapshots/444abe2a0ef1d6fd226b31de0b94133430b4de8e, initialising classification head with random weights. You should TRAIN this model on a downstream task to use it for predictions and inference.
+Using the `WANDB_DISABLED` environment variable is deprecated and will be removed in v5. Use the --report_to flag to control the integrations used for logging result (for instance --report_to none).
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 16 / display_data ---
+Map:   0%|          | 0/169 [00:00<?, ? examples/s]
+
+--- cell 16 / stderr ---
+***** Running training *****
+  Num unique pairs = 1352
+  Batch size = 4
+  Num epochs = 1
+
+--- cell 16 / display_data ---
+<IPython.core.display.HTML object>
+
+--- cell 16 / stderr ---
+/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_logistic.py:451: DeprecationWarning: scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.
+  opt_res = optimize.minimize(
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 16 / stdout ---
+Validation Hybrid Macro F1: 0.847420814479638 | 안전성 조건: True
+
+--- cell 16 / stderr ---
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 16 / stdout ---
+
+===== Batch Size 8 =====
+
+--- cell 16 / stderr ---
+model_head.pkl not found in /root/.cache/huggingface/hub/models--nlpai-lab--KURE-v1/snapshots/444abe2a0ef1d6fd226b31de0b94133430b4de8e, initialising classification head with random weights. You should TRAIN this model on a downstream task to use it for predictions and inference.
+Using the `WANDB_DISABLED` environment variable is deprecated and will be removed in v5. Use the --report_to flag to control the integrations used for logging result (for instance --report_to none).
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 16 / display_data ---
+Map:   0%|          | 0/169 [00:00<?, ? examples/s]
+
+--- cell 16 / stderr ---
+***** Running training *****
+  Num unique pairs = 1352
+  Batch size = 8
+  Num epochs = 1
+
+--- cell 16 / display_data ---
+<IPython.core.display.HTML object>
+
+--- cell 16 / stderr ---
+/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_logistic.py:451: DeprecationWarning: scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.
+  opt_res = optimize.minimize(
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 16 / stdout ---
+Validation Hybrid Macro F1: 0.847420814479638 | 안전성 조건: True
+
+--- cell 16 / stderr ---
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 16 / display_data ---
+   batch_size     status  selected  eligible  accuracy  macro_f1  \
+0           2  completed      True      True  0.837209  0.847421   
+1           4  completed     False      True  0.837209  0.847421   
+2           8  completed     False      True  0.837209  0.847421   
+
+   legal_review_recall  legal_review_to_normal_count  
+0             0.916667                             1  
+1             0.916667                             1  
+2             0.916667                             1
+
+--- cell 16 / stdout ---
+최종 선택 Batch Size: 2
+Validation Macro F1: 0.847420814479638
+
+--- cell 16 / stderr ---
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 18 / stderr ---
+The tokenizer you are loading from '/content/labor_hybrid_f18aivsf/run/model' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+
+--- cell 18 / stdout ---
+저장 전후 학습·선택 데이터 토큰 ID 일치: 212 건
+모델·규칙 동결 완료
+
+--- cell 18 / stderr ---
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 19 / stdout ---
+Validation (모델 선택용)
+
+--- cell 19 / stderr ---
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 19 / display_data ---
+             accuracy  macro_f1  weighted_f1  macro_precision  macro_recall  \
+setfit       0.744186  0.770146     0.751626         0.807353      0.758333   
+rule_engine  0.744186  0.721464     0.726452         0.826471      0.745833   
+hybrid       0.837209  0.847421     0.837887         0.869505      0.841667   
+
+             legal_review_recall  legal_review_to_normal_count  
+setfit                  0.583333                           5.0  
+rule_engine             0.583333                           4.0  
+hybrid                  0.916667                           1.0
+
+--- cell 19 / stdout ---
+보정 효과: {'corrected': 4, 'damaged': 0, 'changed': 4, 'rule_no_match': 17, 'fact_check_needed': 18, 'macro_f1_delta': 0.07727513865444913}
+setfit
+
+--- cell 19 / stderr ---
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 19 / display_data ---
+예측    정상  정보공백  모호  검토필요
+실제                      
+정상     9     0   0     3
+정보공백   0     9   0     0
+모호     3     0   7     0
+검토필요   5     0   0     7
+
+--- cell 19 / stdout ---
+rule_engine
+
+--- cell 19 / stderr ---
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 19 / display_data ---
+예측    정상  정보공백  모호  검토필요
+실제                      
+정상    12     0   0     0
+정보공백   0     9   0     0
+모호     1     5   4     0
+검토필요   4     1   0     7
+
+--- cell 19 / stdout ---
+hybrid
+
+--- cell 19 / stderr ---
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 19 / display_data ---
+예측    정상  정보공백  모호  검토필요
+실제                      
+정상     9     0   0     3
+정보공백   0     9   0     0
+모호     3     0   7     0
+검토필요   1     0   0    11
+
+--- cell 22 / stdout ---
+저장 완료: /content/drive/MyDrive/캡디2/Hybrid_v1.0
+model_and_rules.zip: 2169.74 MB
+evaluation.json: 0.02 MB
+rag_input.json: 0.16 MB
+RAG 입력: 43 건 / 모델 및 규칙 파일: 16 개
+
+--- cell 22 / stderr ---
+/usr/local/lib/python3.13/dist-packages/jupyter_client/session.py:203: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  return datetime.utcnow().replace(tzinfo=utc)
+
+--- cell 23 / stdout ---
+학습 완료: True
+최적 배치: 2
+모델 동결 완료: True
+저장 함수 준비: True
+저장 경로: /content/drive/MyDrive/캡디2/Hybrid_v1.0
+임시 학습 모델 존재: True
+최종 폴더 존재: True
+[PosixPath('/content/drive/MyDrive/캡디2/Hybrid_v1.0/model_and_rules.zip'), PosixPath('/content/drive/MyDrive/캡디2/Hybrid_v1.0/evaluation.json'), PosixPath('/content/drive/MyDrive/캡디2/Hybrid_v1.0/rag_input.json')]

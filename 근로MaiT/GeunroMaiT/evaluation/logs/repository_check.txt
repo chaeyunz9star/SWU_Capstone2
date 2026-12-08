@@ -1,0 +1,33 @@
+통합 패키징 검증 — 실제 로컬 점검
+GPU 학습/API 호출 없음. Colab 경로 변경 후 GPU 재실행은 미검증.
+
+PASS Python 및 노트북 코드 문법/형식 (%%writefile 본문 포함)
+PASS 원본/전처리 해시 일치, CSV 169/43/80건, SQLite 무결성
+PASS 실행용 KB·매핑·판정 기준 CSV 3개 원본 일치
+PASS 1차 입력/검색 입력/정답 request_id 정합, 정답 키 분리, 경계사례 stage1 없음
+PASS 경계사례 summary/CSV 일치 및 재계산 accuracy=0.7500, macro_f1=0.6976, review_recall=0.5833
+PASS API 미호출: python src/run_gemini_fast.py --set validation --mode plan
+validation: 전체 43 / LLM 대상 30 / 1차 유지 13
+검색: 저장된 KURE-v1 순위 + 기준일/계약유형 필터 (최대 5개 법령, Hybrid 아님)
+공통 프롬프트 v1.1: 검토필요 우선; 최신 Claude의 빈칸 우선 결과와 조건 다름
+근거 보유: 30 / 30
+PASS API 미호출: python src/run_gemini_fast.py --set validation --mode dry-run --limit 1
+PASS API 미호출: python src/run_gemini_fast.py --set boundary --mode plan
+boundary: 전체 80 / LLM 대상 80 / 1차 유지 0
+검색: 저장된 KURE-v1 순위 + 기준일/계약유형 필터 (최대 5개 법령, Hybrid 아님)
+공통 프롬프트 v1.1: 검토필요 우선; 최신 Claude의 빈칸 우선 결과와 조건 다름
+주의: 실제 1차 결과 없음. 80건 독립 LLM 예비 실험; 최종 회귀 평가 아님.
+근거 보유: 80 / 80
+PASS API 미호출: python src/run_gemini_fast.py --set boundary --mode dry-run --limit 1
+PASS API 미호출: python src/gemini_stage2.py --threshold .8 --mode plan
+전체: 43 / 2차 후보: 30 / 1차 유지: 13
+선정 기준: Hybrid 검토필요 또는 SetFit 최대확률 < 0.8
+후보 중 rag_result 비어 있음: 30
+PASS API 미호출: python src/gemini_stage2.py --input data/rag/validation_cached_dense.json --threshold .8 --mode dry-run --limit 1
+PASS API 미호출: python src/mait_consult.py --mode plan --threshold .8
+전체: 43 / 2차 후보: 30 / 1차 유지: 13
+선정 기준: Hybrid 검토필요 또는 SetFit 최대확률 < 0.8
+후보 중 rag_result 비어 있음: 30
+PASS API 미호출: python src/mait_consult.py --mode dry-run --input data/rag/validation_cached_dense.json --threshold .8 --limit 1
+PASS API 미호출: python src/mait_consult.py --dry-run-consult --question 휴게시간은 어떻게 확인하나요?
+PASS 텍스트 파일의 대표 API 키 패턴 미검출 (완전한 비밀/PII 감사 아님)

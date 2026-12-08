@@ -1,0 +1,9 @@
+# CLI + optional document extraction and experimental Colab UI
+google-genai
+pypdf
+pdfplumber
+PyMuPDF
+python-docx
+ipywidgets
+ipython
+# Colab notebooks install their own training/preprocessing dependencies.
